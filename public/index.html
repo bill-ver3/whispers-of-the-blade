@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Whispers of the Blade — William the Younger (Warlock 5)</title>
+  <title>Grimoire Companion — Character Select</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -138,6 +138,8 @@
     }
   </style>
   <script src="./firebase-config.js"></script>
+  <!-- Built-in character definitions (add new character files under public/characters/) -->
+  <script src="./characters/william.js"></script>
 </head>
 <body class="font-sans antialiased selection:bg-crimson selection:text-parchment">
 
@@ -159,10 +161,10 @@
 
       <div>
         <h2 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-parchment">
-          WHISPERS OF THE BLADE
+          GRIMOIRE COMPANION
         </h2>
         <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">
-          Private Grimoire • House Wolfsbane
+          Private Campaign Roster
         </p>
       </div>
 
@@ -215,520 +217,373 @@
     </div>
   </div>
 
-  <div id="appShell">
-  <!-- Top Ambient Header -->
-  <header class="border-b border-white/10 bg-abyss/90 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div id="headerLayout" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Title & Character Sheet Metadata -->
-        <div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-crimson/40 to-violet-900/40 border border-parchment/30 text-parchment rune-glow">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6L18 12" />
-              </svg>
-            </span>
-            <h1 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-wider text-parchment">
-              WHISPERS OF THE BLADE
+  <!-- ====================================================================== -->
+  <!-- VIEW 1: CHARACTER SELECTION ROSTER SCREEN                              -->
+  <!-- ====================================================================== -->
+  <div id="characterSelectView" class="min-h-screen flex flex-col">
+    <header class="border-b border-white/10 bg-abyss/90 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-crimson/40 to-violet-900/40 border border-parchment/30 text-parchment rune-glow">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6L18 12" />
+            </svg>
+          </span>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl font-bold tracking-wider text-parchment">
+              GRIMOIRE COMPANION
             </h1>
-            <span class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-crimson/25 text-parchment border border-crimsonbright/40">
-              Warlock 5 • Hexblade
-            </span>
-            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-violet-950/60 text-violet-200 border border-violet-500/30">
-              House Wolfsbane • Drakkenheim
-            </span>
-          </div>
-
-          <!-- Level 5 Stat Strip -->
-          <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-300">
-            <span class="font-medium text-parchment/90">William the Younger (High Elf)</span>
-            <span class="text-slate-600">•</span>
-            <span>CHA <strong class="text-parchment">18 (+4)</strong></span>
-            <span class="text-slate-600">•</span>
-            <span>AC <strong class="text-parchment">16 (Shield)</strong></span>
-            <span class="text-slate-600">•</span>
-            <span>Save DC <strong class="text-parchment">15</strong></span>
-            <span class="text-slate-600">•</span>
-            <span>Spell / Pact Atk <strong class="text-parchment">+7</strong></span>
-            <span class="text-slate-600">•</span>
-            <span>Prof <strong class="text-parchment">+3</strong></span>
-            <span class="text-slate-600">•</span>
-            <span>Pact Slots <strong class="text-violet-300">2 × 3rd Level</strong></span>
-          </div>
-
-          <!-- 5 Eldritch Invocations Badge Strip -->
-          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span class="uppercase tracking-wider text-slate-400 font-semibold mr-1">5 Invocations:</span>
-            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-200">Pact of the Blade</span>
-            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-200">Repelling Blast</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-400/30 text-parchment">Lessons of the First Ones</span>
-            <span class="px-2 py-0.5 rounded-md bg-crimson/20 border border-crimsonbright/40 text-rose-200">Thirsting Blade</span>
-            <span class="px-2 py-0.5 rounded-md bg-violet-600/20 border border-violet-400/40 text-violet-200">Eldritch Smite (4d8 + Prone)</span>
+            <p class="text-[11px] uppercase tracking-widest text-slate-400">
+              D&amp;D Character Roster &amp; Session Vault
+            </p>
           </div>
         </div>
 
-        <!-- Search & Add Whisper Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-          <div class="relative flex-1 sm:w-64 lg:w-72">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
-            </svg>
-            <input
-              id="searchInput"
-              type="text"
-              placeholder="Search quotes, spells, factions..."
-              class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-obsidian/90 border border-white/15 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment/60 focus:ring-1 focus:ring-parchment/40 transition"
-            />
-            <button
-              id="clearSearchBtn"
-              type="button"
-              title="Clear search"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-parchment p-0.5 cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
+        <!-- Cloud Sync Status Slot (Roster View) -->
+        <div class="cloud-sync-slot flex items-center gap-2">
           <button
-            id="openBattlePlanBtn"
             type="button"
-            title="Open Tactical Battle Plan (Shortcut: B)"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-cardbg hover:bg-cardhover text-[#c9a255] border border-[#c9a255]/45 hover:border-[#c9a255] shadow-lg transition cursor-pointer"
+            class="cloud-local-badge inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-obsidian/80 text-slate-400 hover:text-parchment border border-white/10 hover:border-white/25 transition cursor-pointer"
+            title="Running in local browser storage mode"
           >
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5L15 9m0 0h-3.5M15 9v3.5" />
-            </svg>
-            <span>Battle Plan</span>
-            <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-obsidian border border-white/15 text-slate-400">B</kbd>
+            <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span>Local Only</span>
           </button>
 
           <button
-            id="openModalBtn"
             type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition cursor-pointer"
+            class="cloud-signin-btn hidden inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardbg hover:bg-cardhover text-slate-100 border border-white/20 hover:border-parchment/50 shadow-lg transition cursor-pointer"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
             </svg>
-            <span>Add Whisper</span>
+            <span>Sync</span>
           </button>
 
-          <!-- Cloud Sync / Google Sign-In Control -->
-          <div id="cloudSyncControl" class="flex items-center justify-center sm:justify-end">
-            <!-- Local-Only Fallback Badge (shown when Firebase is not configured) -->
+          <div class="cloud-user-panel hidden inline-flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/35 text-xs">
+            <span class="cloud-status-dot w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="cloud-status-text text-slate-200 font-medium max-w-[110px] truncate">Synced</span>
             <button
-              id="cloudLocalBadge"
               type="button"
-              title="Running in local browser storage mode. Deploy to Firebase Hosting or configure firebase-config.js to enable cross-device sync."
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-obsidian/80 text-slate-400 hover:text-parchment border border-white/10 hover:border-white/25 transition cursor-pointer"
+              class="cloud-signout-btn px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
             >
-              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
-              <span>Local Only</span>
+              Sign Out
             </button>
-
-            <!-- Sign In with Google Button (shown when Firebase is ready & signed out) -->
-            <button
-              id="cloudSignInBtn"
-              type="button"
-              title="Sign in with Google to sync custom whispers & Battle Plan across devices"
-              class="hidden inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardbg hover:bg-cardhover text-slate-100 border border-white/20 hover:border-parchment/50 shadow-lg transition cursor-pointer"
-            >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-              </svg>
-              <span>Sync</span>
-            </button>
-
-            <!-- Signed-In Status Pill -->
-            <div
-              id="cloudUserPanel"
-              class="hidden inline-flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/35 text-xs"
-            >
-              <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Cloud Sync Active"></span>
-              <span id="cloudStatusText" class="text-slate-200 font-medium max-w-[110px] truncate">Synced</span>
-              <button
-                id="cloudSignOutBtn"
-                type="button"
-                title="Sign out of Google Cloud Sync"
-                class="px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
-              >
-                Sign Out
-              </button>
-            </div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <!-- Category Filter Tabs -->
-    <nav aria-label="Whisper Categories">
-      <div id="categoryTabs" class="flex flex-wrap items-center gap-2"></div>
-    </nav>
-
-    <!-- Active Filter & Results Summary -->
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-b border-white/10 pb-3">
-      <p id="resultsSummary">Loading grimoire...</p>
-      <p class="hidden sm:block text-slate-500">
-        Tip: Click <span class="text-[#c9a255] font-semibold">Battle Plan</span> or press <kbd class="px-1.5 py-0.5 rounded bg-cardbg border border-white/15 text-slate-300">B</kbd> for combat flow &amp; slot tracker
-      </p>
-    </div>
-
-    <!-- Whisper Cards Grid -->
-    <section id="cardsGrid" aria-label="Whisper Cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
-
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden rounded-2xl bg-cardbg/80 border border-white/10 p-10 text-center max-w-md mx-auto">
-      <p class="font-display text-lg font-semibold text-parchment mb-1">No Whispers Heard</p>
-      <p class="text-sm text-slate-400 mb-4">The blade remains silent for that query. Try clearing your filter or search terms.</p>
-      <button
-        id="resetFiltersBtn"
-        type="button"
-        class="px-4 py-2 rounded-xl text-xs font-semibold bg-crimson/35 hover:bg-crimson/55 text-parchment border border-crimsonbright/45 transition cursor-pointer"
-      >
-        Reset All Filters
-      </button>
-    </div>
-  </main>
-  </div>
-
-  <!-- Battle Plan Slide-Over Drawer (Non-blocking docked pane on desktop lg+, modal overlay on mobile/tablet) -->
-  <div id="battlePlanOverlay" class="hidden lg:hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
-
-  <aside
-    id="battlePlanDrawer"
-    aria-label="Tactical Battle Plan Drawer"
-    aria-hidden="true"
-    class="fixed top-0 right-0 z-40 h-full w-full sm:w-[440px] lg:w-[430px] xl:w-[470px] bg-abyss border-l border-[#c9a255]/35 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
-  >
-    <!-- Drawer Header -->
-    <div class="px-5 py-4 bg-cardbg border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#c9a255]/15 border border-[#c9a255]/40 text-[#c9a255]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-        </span>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <h2 class="font-display text-base sm:text-lg font-bold tracking-wider text-[#c9a255]">
-            TACTICAL BATTLE PLAN
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#c9a255]">
+            Campaign Vault
+          </p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-parchment mt-1">
+            Select Your Character
           </h2>
-          <p class="text-[11px] text-slate-400">
-            AC 16 (Shield) • 38 HP • +7 Hit • DC 15 • Press <kbd class="px-1 py-0.5 rounded bg-obsidian border border-white/15 text-slate-300">Esc</kbd> to close
+          <p class="text-sm text-slate-400 mt-2 max-w-xl">
+            Open a character's session companion for roleplay quotes, fatalities, and their live tactical Battle Plan.
           </p>
         </div>
+
+        <button
+          id="openNewCharHeaderBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>New Character</span>
+        </button>
       </div>
 
-      <button
-        id="closeBattlePlanBtn"
-        type="button"
-        title="Close Battle Plan (Esc)"
-        class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition cursor-pointer"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <!-- Character Cards Grid -->
+      <section
+        id="characterRosterGrid"
+        aria-label="Available Characters"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+      ></section>
+    </main>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- VIEW 2: ACTIVE CHARACTER COMPANION VIEW                                -->
+  <!-- ====================================================================== -->
+  <div id="characterAppView" class="hidden">
+    <div id="appShell">
+      <!-- Top Ambient Header -->
+      <header class="border-b border-white/10 bg-abyss/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div id="headerLayout" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <!-- Title & Character Sheet Metadata -->
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="backToRosterBtn"
+                  type="button"
+                  title="Return to Character Selection"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 hover:text-parchment border border-white/15 hover:border-parchment/40 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                  <span>Characters</span>
+                </button>
+
+                <span id="charEmblem" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-crimson/40 to-violet-900/40 border border-parchment/30 text-parchment rune-glow">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6L18 12" />
+                  </svg>
+                </span>
+                <h1 id="charGrimoireTitle" class="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-wider text-parchment">
+                  WHISPERS OF THE BLADE
+                </h1>
+                <span id="charClassBadge" class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest rounded-full bg-crimson/25 text-parchment border border-crimsonbright/40"></span>
+                <span id="charCampaignBadge" class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-violet-950/60 text-violet-200 border border-violet-500/30"></span>
+              </div>
+
+              <!-- Stat Strip -->
+              <div id="charStatStrip" class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-300"></div>
+
+              <!-- Features / Invocations Badge Strip -->
+              <div id="charFeatureStrip" class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+            </div>
+
+            <!-- Search & Controls -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <div class="relative flex-1 sm:w-64 lg:w-72">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Search quotes, spells, factions..."
+                  class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-obsidian/90 border border-white/15 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment/60 focus:ring-1 focus:ring-parchment/40 transition"
+                />
+                <button
+                  id="clearSearchBtn"
+                  type="button"
+                  title="Clear search"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-parchment p-0.5 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                id="openBattlePlanBtn"
+                type="button"
+                title="Toggle Tactical Battle Plan (Shortcut: B)"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-cardbg hover:bg-cardhover text-[#c9a255] border border-[#c9a255]/45 hover:border-[#c9a255] shadow-lg transition cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5L15 9m0 0h-3.5M15 9v3.5" />
+                </svg>
+                <span>Battle Plan</span>
+                <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-obsidian border border-white/15 text-slate-400">B</kbd>
+              </button>
+
+              <button
+                id="openModalBtn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span id="openModalBtnLabel">Add Whisper</span>
+              </button>
+
+              <!-- Cloud Sync / Google Sign-In Control (Character View) -->
+              <div class="cloud-sync-slot flex items-center justify-center sm:justify-end">
+                <button
+                  type="button"
+                  title="Running in local browser storage mode"
+                  class="cloud-local-badge inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-obsidian/80 text-slate-400 hover:text-parchment border border-white/10 hover:border-white/25 transition cursor-pointer"
+                >
+                  <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                  <span>Local Only</span>
+                </button>
+
+                <button
+                  type="button"
+                  title="Sign in with Google to sync across devices"
+                  class="cloud-signin-btn hidden inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardbg hover:bg-cardhover text-slate-100 border border-white/20 hover:border-parchment/50 shadow-lg transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  </svg>
+                  <span>Sync</span>
+                </button>
+
+                <div class="cloud-user-panel hidden inline-flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-xl bg-obsidian/90 border border-emerald-500/35 text-xs">
+                  <span class="cloud-status-dot w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                  <span class="cloud-status-text text-slate-200 font-medium max-w-[110px] truncate">Synced</span>
+                  <button
+                    type="button"
+                    title="Sign out of Google Cloud Sync"
+                    class="cloud-signout-btn px-2 py-0.5 rounded-lg text-[11px] font-medium text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Category Filter Tabs -->
+        <nav aria-label="Whisper Categories">
+          <div id="categoryTabs" class="flex flex-wrap items-center gap-2"></div>
+        </nav>
+
+        <!-- Active Filter & Results Summary -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-b border-white/10 pb-3">
+          <p id="resultsSummary">Loading grimoire...</p>
+          <p class="hidden sm:block text-slate-500">
+            Tip: Click <span class="text-[#c9a255] font-semibold">Battle Plan</span> or press <kbd class="px-1.5 py-0.5 rounded bg-cardbg border border-white/15 text-slate-300">B</kbd> for combat flow &amp; slot tracker
+          </p>
+        </div>
+
+        <!-- Whisper Cards Grid -->
+        <section id="cardsGrid" aria-label="Whisper Cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></section>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden rounded-2xl bg-cardbg/80 border border-white/10 p-10 text-center max-w-md mx-auto">
+          <p id="emptyStateTitle" class="font-display text-lg font-semibold text-parchment mb-1">No Whispers Heard</p>
+          <p id="emptyStateMsg" class="text-sm text-slate-400 mb-4">The blade remains silent for that query. Try clearing your filter or search terms.</p>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-crimson/35 hover:bg-crimson/55 text-parchment border border-crimsonbright/45 transition cursor-pointer"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      </main>
     </div>
 
-    <!-- Scrollable Drawer Body -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+    <!-- Battle Plan Slide-Over Drawer (Non-blocking docked pane on desktop lg+, modal overlay on mobile/tablet) -->
+    <div id="battlePlanOverlay" class="hidden lg:hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
 
-      <!-- Section 1: Interactive Session Resource Tracker -->
-      <section class="rounded-2xl bg-cardbg/90 border border-[#c9a255]/30 p-4 shadow-card">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+    <aside
+      id="battlePlanDrawer"
+      aria-label="Tactical Battle Plan Drawer"
+      aria-hidden="true"
+      class="fixed top-0 right-0 z-40 h-full w-full sm:w-[440px] lg:w-[430px] xl:w-[470px] bg-abyss border-l border-[#c9a255]/35 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+    >
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-cardbg border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#c9a255]/15 border border-[#c9a255]/40 text-[#c9a255]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </span>
           <div>
-            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-parchment">
-              Session Resource Tracker
+            <h2 class="font-display text-base sm:text-lg font-bold tracking-wider text-[#c9a255]">
+              TACTICAL BATTLE PLAN
+            </h2>
+            <p class="text-[11px] text-slate-400">
+              <span id="battlePlanSubtitle"></span> • Press <kbd class="px-1 py-0.5 rounded bg-obsidian border border-white/15 text-slate-300">Esc</kbd> to close
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="closeBattlePlanBtn"
+          type="button"
+          title="Close Battle Plan (Esc)"
+          class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/10 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Drawer Body (Populated dynamically per active character) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Section 1: Interactive Session Resource Tracker -->
+        <section class="rounded-2xl bg-cardbg/90 border border-[#c9a255]/30 p-4 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h3 class="font-display text-sm font-bold uppercase tracking-wider text-parchment">
+                Session Resource Tracker
+              </h3>
+              <p id="resourceTrackerSubtitle" class="text-[11px] text-slate-400">Click rune pips to expend or restore</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="shortRestBtn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-950/80 hover:bg-violet-900/80 text-violet-200 border border-violet-500/35 transition cursor-pointer"
+              >
+                Short Rest
+              </button>
+              <button
+                id="longRestBtn"
+                type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-crimson/35 hover:bg-crimson/55 text-parchment border border-crimsonbright/45 transition cursor-pointer"
+              >
+                Long Rest
+              </button>
+            </div>
+          </div>
+
+          <div id="battleResourcesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        </section>
+
+        <!-- Section 2: Before Combat (Setup Checklist) -->
+        <section id="battleChecklistSection" class="rounded-2xl bg-cardbg/80 border border-white/10 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#c9a255]">
+              Before Combat • Setup Checklist
             </h3>
-            <p id="resourceTrackerSubtitle" class="text-[11px] text-slate-400">Click rune pips to expend or restore</p>
+            <span class="text-[11px] text-slate-400">Pre-Fight Prep</span>
           </div>
-          <div class="flex items-center gap-2">
-            <button
-              id="shortRestBtn"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-950/80 hover:bg-violet-900/80 text-violet-200 border border-violet-500/35 transition cursor-pointer"
-            >
-              Short Rest
-            </button>
-            <button
-              id="longRestBtn"
-              type="button"
-              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-crimson/35 hover:bg-crimson/55 text-parchment border border-crimsonbright/45 transition cursor-pointer"
-            >
-              Long Rest
-            </button>
-          </div>
-        </div>
+          <div id="battleChecklistContainer" class="space-y-2.5 text-xs sm:text-sm"></div>
+        </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <!-- Pact Magic Slots (2/2) -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Pact Slots (3rd Lvl)</span>
-              <span id="pactSlotsLabel" class="text-[11px] text-violet-300">2 / 2 Available (SR)</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="pactSlotPips"></div>
-          </div>
-
-          <!-- Hexblade's Curse (1/SR) -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Hexblade's Curse</span>
-              <span id="curseLabel" class="text-[11px] text-rose-300">1 / 1 Available (SR)</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="cursePips"></div>
-          </div>
-
-          <!-- Magical Cunning (1/LR) -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Magical Cunning</span>
-              <span id="cunningLabel" class="text-[11px] text-slate-400">+1 Slot in 1 Min (LR)</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="cunningPips"></div>
-          </div>
-
-          <!-- Free Misty Step (2/LR) -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Free Misty Step</span>
-              <span id="mistyLabel" class="text-[11px] text-sky-300">2 / 2 (Fey + Elf • LR)</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="mistyPips"></div>
-          </div>
-
-          <!-- Free Bless (1/LR) -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Free Bless</span>
-              <span id="blessLabel" class="text-[11px] text-amber-300">1 / 1 (Fey Touched • LR)</span>
-            </div>
-            <div class="flex items-center gap-1.5" id="blessPips"></div>
-          </div>
-
-          <!-- Temp HP / Armor of Agathys -->
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-obsidian/90 border border-white/10">
-            <div>
-              <span class="font-semibold text-slate-200 block">Armor of Agathys</span>
-              <span id="tempHpLabel" class="text-[11px] text-cyan-300">0 Temp HP</span>
-            </div>
-            <button
-              id="toggleAgathysBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-200 border border-cyan-500/35 transition cursor-pointer"
-            >
-              +15 Temp HP
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 2: Before Combat (Setup Checklist) -->
-      <section class="rounded-2xl bg-cardbg/80 border border-white/10 p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#c9a255]">
-            Before Combat • Setup Checklist
-          </h3>
-          <span class="text-[11px] text-slate-400">Pre-Fight Prep</span>
-        </div>
-
-        <div class="space-y-2.5 text-xs sm:text-sm">
-          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-[#c9a255]/40 cursor-pointer transition">
-            <input type="checkbox" data-check-key="shieldEquipped" class="setup-checkbox mt-0.5 w-4 h-4 rounded accent-[#c9a255] cursor-pointer" />
-            <div class="flex-1">
-              <div class="flex flex-wrap items-center justify-between gap-1">
-                <span class="font-semibold text-parchment">Shield Equipped (AC 16) &amp; Component Hands</span>
-                <button type="button" data-jump-query="Equipped Shield" class="quick-jump-btn text-[11px] text-violet-300 hover:text-parchment underline cursor-pointer">
-                  Quote →
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Shield equipped (+2 AC -&gt; <strong>AC 16</strong>) alongside one-handed Pact Longsword (<strong>Sap</strong>). <em>Spirit Shroud</em>, <em>Mind Sliver</em>, <em>Hexblade's Curse</em>, and <em>Misty Step</em> are Verbal-only and cast freely with both hands full!
-              </p>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-[#c9a255]/40 cursor-pointer transition">
-            <input type="checkbox" data-check-key="pactBond" class="setup-checkbox mt-0.5 w-4 h-4 rounded accent-[#c9a255] cursor-pointer" />
-            <div class="flex-1">
-              <div class="flex flex-wrap items-center justify-between gap-1">
-                <span class="font-semibold text-parchment">Pact Weapon Bond &amp; Sap Mastery</span>
-                <button type="button" data-jump-query="Pact of the Blade" class="quick-jump-btn text-[11px] text-violet-300 hover:text-parchment underline cursor-pointer">
-                  Quote →
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Longsword bonded (+7 to hit, 1d8+4 CHA). Hits inflict <strong>Sap</strong> (Disadvantage on enemy's next attack).
-              </p>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-[#c9a255]/40 cursor-pointer transition">
-            <input type="checkbox" data-check-key="agathysBuff" class="setup-checkbox mt-0.5 w-4 h-4 rounded accent-[#c9a255] cursor-pointer" />
-            <div class="flex-1">
-              <div class="flex flex-wrap items-center justify-between gap-1">
-                <span class="font-semibold text-parchment">Armor of Agathys Pre-Buff (1 Hr)</span>
-                <button type="button" data-jump-query="Armor of Agathys" class="quick-jump-btn text-[11px] text-violet-300 hover:text-parchment underline cursor-pointer">
-                  Quote →
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                3rd-level slot (non-concentration): <strong>15 Temp HP</strong> + <strong>15 Cold thorns</strong> on melee hits—vital frontline buffer on top of your <strong>AC 16 (Shield)</strong>.
-              </p>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-[#c9a255]/40 cursor-pointer transition">
-            <input type="checkbox" data-check-key="partyFormation" class="setup-checkbox mt-0.5 w-4 h-4 rounded accent-[#c9a255] cursor-pointer" />
-            <div class="flex-1">
-              <div class="flex flex-wrap items-center justify-between gap-1">
-                <span class="font-semibold text-parchment">Party Formation &amp; Flanking</span>
-                <button type="button" data-jump-query="Battle Formation" class="quick-jump-btn text-[11px] text-violet-300 hover:text-parchment underline cursor-pointer">
-                  Quote →
-                </button>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                <strong>Hank</strong> holds frontline, <strong>Cal</strong> covers flanks/ranged lanes, <strong>Kvothe</strong> draws fire while you pick high-value targets.
-              </p>
-            </div>
-          </label>
-        </div>
-      </section>
-
-      <!-- Section 3: Turn-by-Turn Combat Flow -->
-      <section class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#c9a255]">
-            Turn-by-Turn Combat Flow
-          </h3>
-          <span class="text-[11px] text-slate-400">Click badges for quotes</span>
-        </div>
-
-        <!-- Turn 1 -->
-        <div class="rounded-2xl bg-cardbg/90 border border-white/10 p-4 space-y-2.5">
+        <!-- Section 3: Turn-by-Turn Combat Flow -->
+        <section id="battleCombatFlowSection" class="space-y-3">
           <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#c9a255]/20 text-[#c9a255] border border-[#c9a255]/40">
-              Turn 1 • Mark &amp; Engage
-            </span>
-            <span class="text-[11px] text-slate-400">30 ft. Speed</span>
+            <h3 class="font-display text-sm font-bold uppercase tracking-wider text-[#c9a255]">
+              Turn-by-Turn Combat Flow
+            </h3>
+            <span class="text-[11px] text-slate-400">Click badges for quotes</span>
           </div>
+          <div id="battleCombatFlowContainer" class="space-y-3"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
 
-          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-            <li>
-              <strong class="text-parchment">Bonus Action (Melee Blender):</strong> Cast
-              <button type="button" data-jump-query="Spirit Shroud" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Spirit Shroud
-              </button>
-              — Verbal-only (works with sword &amp; shield in hand!), <strong>+1d8 Radiant/Necrotic/Cold</strong> on every hit within 10 ft. and stops enemy healing.
-            </li>
-            <li>
-              <strong class="text-parchment">Bonus Action (Boss/Priority):</strong> Trigger
-              <button type="button" data-jump-query="Hexblade's Curse" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Hexblade's Curse
-              </button>
-              (crit on <strong>19–20</strong>, <strong>+3 dmg</strong> per hit, heal <strong>9 HP</strong> on kill) or
-              <button type="button" data-jump-query="Hex" data-jump-word="true" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Hex
-              </button>.
-            </li>
-            <li>
-              <strong class="text-parchment">Action (Melee / Ranged / Summon):</strong> Take 2× Longsword swings via
-              <button type="button" data-jump-query="Thirsting Blade" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-crimson/25 hover:bg-crimson/40 text-rose-200 border border-crimsonbright/40 font-semibold cursor-pointer transition">
-                Thirsting Blade
-              </button>, conjure
-              <button type="button" data-jump-query="Summon Fey" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Summon Fey
-              </button>
-              (1 hr duration, +7 to hit, <strong>2d6+6 dmg</strong> + Fey Step), fire
-              <button type="button" data-jump-query="Mind Sliver" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Mind Sliver
-              </button>
-              (DC 15 Int save, <strong>2d6 Psychic</strong> &amp; <strong>-1d4 next save</strong> to set up Kvothe), or fire 2×
-              <button type="button" data-jump-query="Eldritch Blast" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-950/80 hover:bg-violet-900 text-violet-200 border border-violet-500/35 font-semibold cursor-pointer transition">
-                Eldritch Blast
-              </button>
-              beams.
-            </li>
-          </ul>
-        </div>
-
-        <!-- Turn 2+ -->
-        <div class="rounded-2xl bg-cardbg/90 border border-crimsonbright/30 p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-crimson/30 text-rose-200 border border-crimsonbright/45">
-              Turn 2+ • Melee Blender &amp; Nova
-            </span>
-            <span class="text-[11px] text-rose-300">Crit 19–20</span>
-          </div>
-
-          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-            <li>
-              <strong class="text-parchment">Two Pact Attacks (+7):</strong> Each hit deals <code class="px-1 py-0.5 rounded bg-obsidian text-parchment">1d8+4</code> (+1d8 <em>Spirit Shroud</em>, +3 Cursed, +1d6 <em>Hex</em>) and applies <strong>Sap</strong> (Disadvantage on their next attack), plus your Fey Spirit's attack if active.
-            </li>
-            <li>
-              <strong class="text-parchment">Optimize &amp; Shift:</strong> Use
-              <button type="button" data-jump-query="Savage Attacker" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-parchment border border-amber-400/30 font-semibold cursor-pointer transition">
-                Savage Attacker
-              </button>
-              (1/turn reroll 1d8) and shift blade damage to <strong>Necrotic, Psychic, or Radiant</strong> to bypass resistances.
-            </li>
-            <li>
-              <strong class="text-parchment">Nova Finish:</strong> On a <strong>19–20 crit</strong> or flying/priority target, detonate
-              <button type="button" data-jump-query="Eldritch Smite" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-violet-600/30 hover:bg-violet-600/45 text-violet-200 border border-violet-400/45 font-semibold cursor-pointer transition">
-                Eldritch Smite
-              </button>
-              for <strong>+4d8 Force</strong> (<strong>8d8 on crit</strong>) + <strong>automatic Prone</strong> (no save, Huge or smaller).
-            </li>
-          </ul>
-        </div>
-
-        <!-- Emergency & Reactions -->
-        <div class="rounded-2xl bg-cardbg/90 border border-white/10 p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-sky-950/80 text-sky-200 border border-sky-500/35">
-              Emergency &amp; Reactions
-            </span>
-            <span class="text-[11px] text-slate-400">AC 16 + Sap Survival</span>
-          </div>
-
-          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-            <li>
-              <strong class="text-parchment">Reaction Punish:</strong> When hit in melee (especially with <em>Armor of Agathys</em> active), unleash
-              <button type="button" data-jump-query="Hellish Rebuke" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-crimson/25 hover:bg-crimson/40 text-rose-200 border border-crimsonbright/40 font-semibold cursor-pointer transition">
-                Hellish Rebuke
-              </button>
-              (DC 15 Dex save, <strong>4d10 Fire</strong> at 3rd level).
-            </li>
-            <li>
-              <strong class="text-parchment">Escape Hatch:</strong> With <strong>AC 16 + Sap Disadvantage</strong>, enemies struggle to land hits; if surrounded at <strong>38 HP</strong>, burn a free
-              <button type="button" data-jump-query="Misty Step" class="quick-jump-btn inline-flex items-center px-2 py-0.5 rounded-md bg-sky-950/80 hover:bg-sky-900 text-sky-200 border border-sky-500/35 font-semibold cursor-pointer transition">
-                Misty Step
-              </button>
-              (Verbal-only—casts cleanly with sword &amp; shield in hand!).
-            </li>
-          </ul>
-        </div>
-      </section>
-    </div>
-  </aside>
-
-  <!-- Add Whisper Modal -->
+  <!-- Add Whisper / Entry Modal -->
   <div id="whisperModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-lg rounded-2xl bg-abyss border border-parchment/30 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-cardbg">
-        <h2 class="font-display text-lg font-bold text-parchment tracking-wide">Bind a New Whisper</h2>
-        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <h2 id="whisperModalTitle" class="font-display text-lg font-bold text-parchment tracking-wide">Bind a New Whisper</h2>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -760,25 +615,25 @@
 
         <div>
           <label id="primaryQuoteLabel" for="bladeQuoteInput" class="block text-xs font-semibold uppercase tracking-wider text-parchment mb-1.5">
-            The Blade's Whisper (or Fatality Description)
+            Primary Line
           </label>
           <textarea
             id="bladeQuoteInput"
             rows="3"
             required
-            placeholder="Enter the patron's scheming whisper or finishing blow..."
+            placeholder="Enter quote or finishing blow..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
           ></textarea>
         </div>
 
         <div id="williamFieldWrapper">
-          <label for="williamQuoteInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-            William's Response (Optional — Dual-Voice Cards)
+          <label id="secondaryQuoteLabel" for="williamQuoteInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Secondary Response (Optional — Dual-Voice Cards)
           </label>
           <textarea
             id="williamQuoteInput"
             rows="2"
-            placeholder="Dry, pragmatic monster-hunter reply..."
+            placeholder="Dry, pragmatic reply..."
             class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
           ></textarea>
         </div>
@@ -787,15 +642,169 @@
           <button
             type="button"
             id="cancelModalBtn"
-            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition"
+            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
-            class="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition"
+            class="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition cursor-pointer"
           >
             Save to Grimoire
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Forge New Character Modal -->
+  <div id="newCharacterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-abyss border border-parchment/30 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-cardbg shrink-0">
+        <h2 class="font-display text-lg font-bold text-parchment tracking-wide">Forge a New Character</h2>
+        <button id="closeNewCharModalBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="newCharacterForm" class="p-6 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="newCharName" class="block text-xs font-semibold uppercase tracking-wider text-parchment mb-1.5">
+              Character Name *
+            </label>
+            <input
+              id="newCharName"
+              type="text"
+              required
+              placeholder="e.g., Kaelen Vance"
+              class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
+            />
+          </div>
+          <div>
+            <label for="newCharGrimoire" class="block text-xs font-semibold uppercase tracking-wider text-parchment mb-1.5">
+              Grimoire / Sheet Title *
+            </label>
+            <input
+              id="newCharGrimoire"
+              type="text"
+              required
+              placeholder="e.g., Oath of the Storm"
+              class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="newCharClass" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Class &amp; Level *
+            </label>
+            <input
+              id="newCharClass"
+              type="text"
+              required
+              placeholder="e.g., Paladin 5 • Vengeance"
+              class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
+            />
+          </div>
+          <div>
+            <label for="newCharCampaign" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Species / Campaign
+            </label>
+            <input
+              id="newCharCampaign"
+              type="text"
+              placeholder="e.g., Human • Drakkenheim"
+              class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="newCharSummary" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Short Description (Optional)
+          </label>
+          <input
+            id="newCharSummary"
+            type="text"
+            placeholder="Quick roleplay & combat summary for the character select card..."
+            class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label for="newCharAc" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">AC</label>
+            <input id="newCharAc" type="text" value="16" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharHp" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Max HP</label>
+            <input id="newCharHp" type="text" value="40" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharDc" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Save DC</label>
+            <input id="newCharDc" type="text" value="14" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharAtk" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Attack</label>
+            <input id="newCharAtk" type="text" value="+6" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="newCharResourceName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Primary Resource</label>
+            <input id="newCharResourceName" type="text" value="Spell Slots" placeholder="e.g., Ki, Rage, Slots" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharResourceMax" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Max Uses (1–8)</label>
+            <input id="newCharResourceMax" type="number" min="1" max="8" value="4" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharResourceRest" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Recharges On</label>
+            <select id="newCharResourceRest" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment">
+              <option value="LR">Long Rest (LR)</option>
+              <option value="SR">Short Rest (SR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="newCharPrimaryVoice" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Primary Voice</label>
+            <input id="newCharPrimaryVoice" type="text" placeholder="Defaults to Name" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharSecondaryVoice" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">2nd Voice (Optional)</label>
+            <input id="newCharSecondaryVoice" type="text" placeholder="e.g., Patron / Companion" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-parchment" />
+          </div>
+          <div>
+            <label for="newCharAccent" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Card Theme</label>
+            <select id="newCharAccent" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/15 text-sm text-slate-100 focus:outline-none focus:border-parchment">
+              <option value="crimson">Crimson &amp; Violet</option>
+              <option value="emerald">Emerald &amp; Gold</option>
+              <option value="sapphire">Sapphire &amp; Steel</option>
+              <option value="amber">Amber &amp; Bronze</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            id="cancelNewCharModalBtn"
+            class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-crimson to-violet-900 hover:from-crimsonbright hover:to-violet-800 text-parchment border border-parchment/35 shadow-lg transition cursor-pointer"
+          >
+            Add to Roster
           </button>
         </div>
       </form>
@@ -816,621 +825,341 @@
   </div>
 
   <script>
-    // Storage keys bumped for Shield (AC 16) + Spirit Shroud / Summon Fey / Mind Sliver update
-    const STORAGE_KEY = 'whispers_of_the_blade_custom_v6_shield';
-    const BATTLE_STATE_KEY = 'whispers_battle_plan_state_v6';
-    const LEGACY_STORAGE_KEY = 'whispers_of_the_blade_custom_v5_lvl5';
-    const LEGACY_BATTLE_STATE_KEY = 'whispers_battle_plan_state_v5';
-    const CLOUD_LINKED_UID_KEY = 'whispers_cloud_linked_uid_v6';
+    const CUSTOM_ROSTER_KEY = 'grimoire_custom_roster_v1';
 
-    const CATEGORIES = [
-      { id: 'all', label: 'All Whispers' },
-      { id: 'court', label: 'Court & Social' },
-      { id: 'bloodlust', label: 'Bloodlust' },
-      { id: 'protective', label: 'Protective' },
-      { id: 'spells', label: 'Spells & Cantrips' },
-      { id: 'features', label: 'Hexblade & Features' },
-      { id: 'feats', label: 'Feats & Elven Traits' },
-      { id: 'fatalities', label: "How'd You Do It? (Fatalities)" },
-      { id: 'factions', label: 'Drakkenheim Factions' },
-      { id: 'cal', label: 'Cal' },
-      { id: 'kvothe', label: 'Kvothe' },
-      { id: 'hank', label: 'Hank the Pandy' },
-      { id: 'party', label: 'Party Observations' },
-    ];
-
-    const DEFAULT_WHISPERS = [
-      // Court & Social
-      {
-        id: 'court-1',
-        category: 'court',
-        tag: 'Deception & Intrigue',
-        blade: 'Smile at the magistrate, my prince. Let him think you weak. It makes the throat so much easier to open later.'
-      },
-      {
-        id: 'court-2',
-        category: 'court',
-        tag: 'Reading the Room',
-        blade: 'Observe how the noble clasps his hands. He is lying, he is terrified, and—most tragically—he has far too much blood inside his skin.'
-      },
-      {
-        id: 'court-3',
-        category: 'court',
-        tag: 'House Wolfsbane',
-        blade: 'Let your brother Leopold play the gallant fool. True power is a quiet edge in the dark, William, and you are my finest instrument.'
-      },
-      {
-        id: 'court-4',
-        category: 'court',
-        tag: 'Poison & Steel',
-        blade: 'Agree to his terms. Bow your head. Then, when the wine has dulled his guards, we shall introduce him to the finer points of elven craftsmanship.'
-      },
-      {
-        id: 'court-5',
-        category: 'court',
-        tag: 'Impatience',
-        blade: 'Such tedious chatter. Tell me, William, if we were to quietly remove the talkative one, how long do you suppose it would take the others to notice?'
-      },
-
-      // Bloodlust
-      {
-        id: 'blood-1',
-        category: 'bloodlust',
-        tag: 'Drawing Steel',
-        blade: 'My edge grows dull with philosophy, William. Unwrap me, and let us have a more... visceral conversation.'
-      },
-      {
-        id: 'blood-2',
-        category: 'bloodlust',
-        tag: 'Opening Strike',
-        blade: 'Look at that brigand\'s posture—sloppy, arrogant, unguarded. It would be an act of charity to relieve him of his pulse.'
-      },
-      {
-        id: 'blood-3',
-        category: 'bloodlust',
-        tag: 'Starving Edge',
-        blade: 'You starve me with diplomacy, my lord. A blade of my pedigree was not forged to gather dust in a tavern room. Feed me.'
-      },
-      {
-        id: 'blood-4',
-        category: 'bloodlust',
-        tag: 'Heavy Armor Prey',
-        blade: 'That one. The loud one in the heavy plate. His soul smells delightfully bitter. Let me taste it.'
-      },
-      {
-        id: 'blood-5',
-        category: 'bloodlust',
-        tag: 'Elven Supremacy',
-        blade: 'Do not insult me by keeping me sheathed while lesser men draw steel. Draw me, and let me remind them why the elves are feared.'
-      },
-
-      // Protective
-      {
-        id: 'prot-1',
-        category: 'protective',
-        tag: 'Possessive',
-        blade: 'Step back, William. If that brute puts so much as a scratch on that pretty elven face, I will personally ensure his descendants feel it.'
-      },
-      {
-        id: 'prot-2',
-        category: 'protective',
-        tag: 'Self-Preservation',
-        blade: 'You are reckless, my boy. If you die in some muddy ditch, who will appreciate my counsel? Drink your potion and let me handle the rest.'
-      },
-      {
-        id: 'prot-3',
-        category: 'protective',
-        tag: 'Guard Up',
-        blade: 'The party uses you as a shield, William. They do not value your life as I do. Keep your guard up—and keep your hand on my hilt.'
-      },
-      {
-        id: 'prot-4',
-        category: 'protective',
-        tag: 'Chosen Heir',
-        blade: 'I rejected your brother because he was clumsy. I chose you because you have potential. Do not embarrass me by getting killed before you bloom.'
-      },
-      {
-        id: 'prot-5',
-        category: 'protective',
-        tag: 'Grand Design',
-        blade: 'Hush now, no need for heroics. Let the humans take the front line; your survival is infinitely more important to our grand design.'
-      },
-
-      // Spells & Cantrips (Dual-Voice)
-      {
-        id: 'spell-1',
-        category: 'spells',
-        tag: 'Eldritch Blast + Repelling Blast (2 Beams)',
-        blade: 'Two lances of ruin now, my prince. Keep the rabble off your boots—blast them ten paces backward and let them think about their manners.',
-        william: 'Stay back. Twice the warning, twice the distance.'
-      },
-      {
-        id: 'spell-2',
-        category: 'spells',
-        tag: 'Lightning Lure (Cantrip)',
-        blade: 'Running away? How terribly rude. Come closer, darling; I haven\'t finished tasting you.',
-        william: 'You don\'t get to walk away from a contract.'
-      },
-      {
-        id: 'spell-3',
-        category: 'spells',
-        tag: 'Prestidigitation (High Elf Cantrip)',
-        blade: 'A spotless cloak and dry boots, William. Even when wading through human squalor, a son of House Wolfsbane must look the part.',
-        william: 'Blood ruins good leather. Best to clean it before it sets.'
-      },
-      {
-        id: 'spell-10',
-        category: 'spells',
-        tag: 'Mind Sliver (Cantrip • 2d6 Psychic, -1d4 Save)',
-        blade: 'Why bother piercing his plate when his mind is entirely unguarded? Drive a splinter of the East Tower behind his eyes—let him stumble before the real blow lands.',
-        william: 'Saves wear on the edge. One headache now, cleaner cut next.'
-      },
-      {
-        id: 'spell-11',
-        category: 'spells',
-        tag: 'Spirit Shroud (3rd-Level Slot • +1d8 Dmg, No Healing)',
-        blade: 'Yes... let the cold of Hallowmere bleed from my fuller. Every step they take near you will feel like drowning in winter—and no clerical parlor trick will knit their flesh back together.',
-        william: 'Stay within ten paces and nothing gets back up. Simple enough.'
-      },
-      {
-        id: 'spell-12',
-        category: 'spells',
-        tag: 'Summon Fey (3rd-Level Slot • 1 Hr Fey Spirit)',
-        blade: 'Calling one of our sharper-toothed cousins from the twilight? How delightfully practical. Let the little sprite catch the arrows meant for your ribs, my prince.',
-        william: 'Just need another blade on the flank. Keep your eyes on the target, not the chatter.'
-      },
-      {
-        id: 'spell-4',
-        category: 'spells',
-        tag: 'Hex (1st-Level • 3rd-Level Slot)',
-        blade: 'I have whispered a little rot into his bones. Watch how easily he crumbles now—and savor how his misery sharpens every strike.',
-        william: 'Weakened his guard. Now we cut.'
-      },
-      {
-        id: 'spell-5',
-        category: 'spells',
-        tag: 'Hellish Rebuke (1st-Level Reaction)',
-        blade: 'You dared to lay a filthy hand on my investment? Burn for your insolence.',
-        william: 'Touch me again and see what happens.'
-      },
-      {
-        id: 'spell-6',
-        category: 'spells',
-        tag: 'Armor of Agathys (3rd-Level Slot • 15 Temp HP)',
-        blade: 'Let them strike at you, William. The frost of the East Tower will shatter their blades—and their ribs—before a drop of your blood touches the dirt.',
-        william: 'Cold keeps the noise down. Let them try.'
-      },
-      {
-        id: 'spell-7',
-        category: 'spells',
-        tag: 'Detect Magic (High Elf Ritual)',
-        blade: 'Open your eyes to the threads beneath the surface, my boy. Humans love their little trinkets, and it pays to know who is holding a loaded wand.',
-        william: 'Arcane residue. Someone\'s hiding a trap.'
-      },
-      {
-        id: 'spell-8',
-        category: 'spells',
-        tag: 'Misty Step (Fey Touched • 1/LR Free)',
-        blade: 'Why walk through the mud like a peasant when the shadows will carry you straight behind his spine?',
-        william: 'Blinked. Now I\'m behind you.'
-      },
-      {
-        id: 'spell-9',
-        category: 'spells',
-        tag: 'Bless (Fey Touched • 1/LR Free)',
-        blade: 'A whisper of old courtly grace to steady those clumsy mortal hands—try not to let it go to their heads.',
-        william: 'Steady your aim. Make the shots count.'
-      },
-
-      // Hexblade & Features (Dual-Voice — Updated for Level 5 Invocations + Equipped Shield)
-      {
-        id: 'feat-shield-1',
-        category: 'features',
-        tag: 'Equipped Shield (AC 14 → AC 16)',
-        blade: 'A slab of wood and iron? How dreadfully ungraceful—though I suppose anything that keeps clumsy steel off that pretty elven face has its uses.',
-        william: 'It stops arrows. Grace doesn\'t matter if you\'re bleeding out in the mud.'
-      },
-      {
-        id: 'feat-hex-1',
-        category: 'features',
-        tag: 'Thirsting Blade (Level 5 Invocation • Extra Attack)',
-        blade: 'Twice now, my prince. One cut to open their guard, and the second to finish what you started—twice the taste before they even draw breath.',
-        william: 'Two swings. Less time for them to swing back.'
-      },
-      {
-        id: 'feat-hex-2',
-        category: 'features',
-        tag: 'Eldritch Smite (Level 5 Invocation • 4d8 Force + Prone)',
-        blade: 'Pour a third-circle draught of our dark into the edge, William. Shatter their ribs, flatten them into the mud, and let me feast while they squirm.',
-        william: 'Saves chasing them when they try to run. Stay down.'
-      },
-      {
-        id: 'feat-hex-3',
-        category: 'features',
-        tag: 'Lessons of the First Ones (Invocation • Origin Feat)',
-        blade: 'Older tricks than House Wolfsbane\'s dusty library, my boy—carved into my steel long before your ancestors climbed that mountain.',
-        william: 'As long as it keeps me breathing, I don\'t care how old it is.'
-      },
-      {
-        id: 'feat-hex-4',
-        category: 'features',
-        tag: 'Hexblade\'s Curse (+3 Dmg • Crit 19-20 • 9 HP Heal)',
-        blade: 'That one is mine. Every strike bites deeper, every flaw opens wider, and when his heart stops, I shall pour his warmth straight into your veins.',
-        william: 'Marked. He won\'t last long.'
-      },
-      {
-        id: 'feat-hex-5',
-        category: 'features',
-        tag: 'Pact of the Blade (Conjure / Bond)',
-        blade: 'Speak the word, and I am in your hand. Did you truly think four hundred miles of mountain road could keep me from the boy I chose?',
-        william: 'Always within reach. Useful, at least.'
-      },
-      {
-        id: 'feat-hex-6',
-        category: 'features',
-        tag: 'Pact of the Blade (Necrotic / Psychic / Radiant Shift)',
-        blade: 'Steel is so terribly pedestrian. Let us carve into his mind instead—or rot him from the inside out.',
-        william: 'Normal steel won\'t cut this one. Shifting the edge.'
-      },
-      {
-        id: 'feat-hex-7',
-        category: 'features',
-        tag: 'Magical Cunning (1/LR • 1 Min Rite)',
-        blade: 'Take a breath, William. One quiet minute of our little East Tower rite, and I shall refill your cup.',
-        william: 'Give me a minute. Need to draw on the reserve.'
-      },
-      {
-        id: 'feat-hex-8',
-        category: 'features',
-        tag: 'Accursed Specter (Hexblade Lore)',
-        blade: 'Waste not, want not. His soul was poorly utilized in life; let us see if it makes a more obedient servant in death.',
-        william: 'Even dead, you still have work to do.'
-      },
-      {
-        id: 'feat-hex-9',
-        category: 'features',
-        tag: 'Armor of Hexes (Deflecting a Blow)',
-        blade: 'Did you truly think I would allow such a clumsy swing to mar my wielder? Pathetic.',
-        william: 'Too slow.'
-      },
-
-      // Feats & Elven Traits (Dual-Voice)
-      {
-        id: 'trait-1',
-        category: 'feats',
-        tag: 'Fey Touched (+1 CHA • Misty Step & Bless)',
-        blade: 'A lingering perfume of the Feywild clings to your bloodline, my prince. Slip between heartbeats and strike before they even turn.',
-        william: 'Step in, strike, step out. Clean work.'
-      },
-      {
-        id: 'trait-2',
-        category: 'feats',
-        tag: 'Savage Attacker (Reroll Weapon Damage)',
-        blade: 'A sloppy cut is an insult to my forging. Twist the hilt—make it hurt properly.',
-        william: 'Missed the vitals. Let\'s fix the angle.'
-      },
-      {
-        id: 'trait-3',
-        category: 'feats',
-        tag: 'High Elf Lineage & 4-Hour Trance',
-        blade: 'Close your eyes for four hours, my prince. Let the mortals snore like swine; I shall keep watch in the dark, just as I did in the tower.',
-        william: 'Four hours is enough. Someone has to watch the perimeter.'
-      },
-
-      // How'd You Do It? (Fatalities — Including New Level 5 Spells & Invocations)
-      {
-        id: 'fat-spell-1',
-        category: 'fatalities',
-        tag: 'Mind Sliver (Psychic Cantrip)',
-        blade: 'William flicks two fingers toward the target\'s brow, driving an invisible needle of black psychic static straight into their skull. Their nose and ears erupt in dark blood as their knees buckle, dropping them dead before they even realize they\'ve been struck.'
-      },
-      {
-        id: 'fat-spell-2',
-        category: 'fatalities',
-        tag: 'Spirit Shroud (Frost/Necrotic Melee Execution)',
-        blade: 'Spectral wisps of freezing mist coil off William\'s blade and surge into the wound as he drives the longsword through the enemy\'s ribs. Their veins flash black-blue with rime from the inside out, shattering their chest cavity in a silent burst of frost when he wrenches the steel free.'
-      },
-      {
-        id: 'fat-spell-3',
-        category: 'fatalities',
-        tag: 'Summon Fey (Tag-Team Finish)',
-        blade: 'As the summoned Fey spirit blinks through the shadows in a flash of mist to slash across the enemy\'s hamstrings, William steps seamlessly into the opening—driving his one-handed longsword straight down through the collarbone to pin them to the stone.'
-      },
-      {
-        id: 'fat-lvl5-1',
-        category: 'fatalities',
-        tag: 'Thirsting Blade (Double-Strike Execution)',
-        blade: 'William parries the enemy\'s guard open with a low, stinging slash across the ribs, then pivots seamlessly into a reverse-grip decapitating backswing before the first drop of blood hits the stones—leaving the headless torso standing for a heartbeat before crumpling.'
-      },
-      {
-        id: 'fat-lvl5-2',
-        category: 'fatalities',
-        tag: 'Eldritch Smite (4d8 Force & Prone Shatter)',
-        blade: 'William drives the black longsword into the target\'s breastplate and detonates a third-level pulse of violet-black Force down the fuller. The concussive blast caves the armor inward, ruptures spine and ribs in a thunderous crack, and slams the broken body face-first into the flagstones with cratering force.'
-      },
-      {
-        id: 'fat-1',
-        category: 'fatalities',
-        tag: 'Longsword (Standard Slashing)',
-        blade: 'William parries the enemy\'s desperate swing wide, steps inside their guard with clinical elven speed, and drives the ornate black blade upward beneath the chin—splitting jaw, skull, and helm in a single clean arc before flicking the gore off the fuller in a crimson crescent.'
-      },
-      {
-        id: 'fat-2',
-        category: 'fatalities',
-        tag: 'Longsword (Necrotic Shift)',
-        blade: 'The elven steel drinks the light as William buries it to the crossguard in the target\'s chest. Black veins spiderweb outward from the wound in seconds, withering flesh to gray parchment and collapsing the ribcage inward into dry dust before the corpse even hits the floor.'
-      },
-      {
-        id: 'fat-3',
-        category: 'fatalities',
-        tag: 'Longsword (Psychic Shift)',
-        blade: 'The blade passes through armor and flesh without drawing a single drop of blood—yet the target\'s eyes roll white as an invisible shockwave liquifies their mind from within, leaving them standing upright for three silent heartbeats before toppling stiff as a felled timber.'
-      },
-      {
-        id: 'fat-4',
-        category: 'fatalities',
-        tag: 'Longsword (Radiant Shift)',
-        blade: 'Seized by blinding white-gold fire, the dark blade cleaves diagonally from collarbone to hip. The heat cauterizes the bisected halves mid-fall, leaving a smoking, ash-rimmed silhouette suspended in the air for a fraction of a second before both pieces thud apart.'
-      },
-      {
-        id: 'fat-5',
-        category: 'fatalities',
-        tag: 'Sickle (Nick / Off-Hand Close-Quarters)',
-        blade: 'Stepping into a clinch, William hooks the curved steel behind the enemy\'s knee to drop them to one level, then drags the crescent edge across their throat in a tight, brutal backhand—opening the carotid in a pressurized arterial spray before stepping cleanly out of the puddle.'
-      },
-      {
-        id: 'fat-6',
-        category: 'fatalities',
-        tag: 'Eldritch Blast + Repelling Blast',
-        blade: 'William snaps two fingers forward, firing a jagged lance of crackling force straight through the center of the enemy\'s sternum. The impact punches a fist-sized cavity clean through their spine and hurls the hollowed-out body ten feet backward, slamming it dead against the stone.'
-      },
-      {
-        id: 'fat-7',
-        category: 'fatalities',
-        tag: 'Lightning Lure',
-        blade: 'A whip of blinding blue arc-lightning lashes out, coiling around the fleeing enemy\'s neck and yanking them violently onto the outstretched point of William\'s longsword—cooking their insides with ten thousand volts as the blade impales them through the heart.'
-      },
-      {
-        id: 'fat-8',
-        category: 'fatalities',
-        tag: 'Hex (Finishing Strike)',
-        blade: 'As William\'s strike lands, the creeping shadow-curse gnawing at the enemy\'s bones detonates inward. Their joints snap backward simultaneously and dark smoke pours from their eyes and mouth as their own vitality is violently wrenched out of their chest.'
-      },
-      {
-        id: 'fat-9',
-        category: 'fatalities',
-        tag: 'Hellish Rebuke (Reaction Kill)',
-        blade: 'The moment the attacker\'s weapon grazes William, he points a single gloved finger at their chest. Hellfire erupts inside their ribcage, blowing their armor plates outward in a shower of molten slag and charred bone before they even finish their swing.'
-      },
-      {
-        id: 'fat-10',
-        category: 'fatalities',
-        tag: 'Armor of Agathys (Thorns Kill)',
-        blade: 'The enemy\'s weapon bites into the spectral rime coating William\'s cloak—and shatters into jagged shrapnel. A razor-sharp lance of black-blue frost erupts from William\'s chest straight through the attacker\'s visor, freezing their brain solid and dropping them like a stone statue.'
-      },
-
-      // Drakkenheim Factions (Dual-Voice)
-      {
-        id: 'fac-1',
-        category: 'factions',
-        tag: 'The Hooded Lanterns • Sympathetic (Negotiations)',
-        blade: 'Desperate soldiers clinging to a dead crown, my prince. Still, desperate men pay their debts in coin and safe passage—and they bleed for our cause first.',
-        william: 'You\'re holding the walls while everyone else loots the rubble. Tell me what needs clearing, and we\'ll talk terms.'
-      },
-      {
-        id: 'fac-2',
-        category: 'factions',
-        tag: 'The Hooded Lanterns • Sympathetic (Field & Backroom)',
-        blade: 'Let Petra and Ansom think you share their noble duty, William. A steady ally at the city gates makes smuggling our prizes out infinitely cleaner.',
-        william: 'House Wolfsbane knows how to hold a perimeter. Keep our flanks covered and we\'ll handle the monsters inside the Haze.'
-      },
-      {
-        id: 'fac-3',
-        category: 'factions',
-        tag: 'Followers of the Falling Fire • Skeptical (Negotiations)',
-        blade: 'Fanatics shoving glowing poison stones into their own chests? Revolting. Their souls taste like scorched glass—do not drink their sacraments, my boy.',
-        william: 'Keep your sermons and your delerium shards to yourselves. I\'m here for steel and coin, not salvation.'
-      },
-      {
-        id: 'fac-4',
-        category: 'factions',
-        tag: 'Followers of the Falling Fire • Skeptical (Field & Backroom)',
-        blade: 'Lucretia Mathias smiles like a woman who has already planned everyone\'s funeral. Nod politely, take their maps, and keep your hand on my hilt.',
-        william: 'People who welcome mutations usually turn into something I get paid to put down. Watch them closely.'
-      },
-      {
-        id: 'fac-5',
-        category: 'factions',
-        tag: "The Queen's Men • Distrustful (Negotiations)",
-        blade: 'Gutter rats wearing stolen crowns. Every smile in Buckledown Row hides a poisoned stiletto—though I confess, their throats are delightfully easy to justify.',
-        william: 'Save the charm. Put the gold on the table first, and keep both hands where I can see them.'
-      },
-      {
-        id: 'fac-6',
-        category: 'factions',
-        tag: "The Queen's Men • Distrustful (Field & Backroom)",
-        blade: 'The Queen of Thieves plays the same game I do, William, only sloppier. Never sign her contracts, and never turn your back on her lieutenants.',
-        william: 'I don\'t trust anyone who hides behind ten masks. One double-cross and we cut ties—permanently.'
-      },
-      {
-        id: 'fac-7',
-        category: 'factions',
-        tag: 'Amethyst Academy • Indifferent (Negotiations)',
-        blade: 'Tower-bound wizards hoarding purple rocks like greedy crows. Useful buyers if we find trinkets we do not care to keep, nothing more.',
-        william: 'You want delerium, we want coin and gear. No lectures, no politics—just a clean transaction.'
-      },
-      {
-        id: 'fac-8',
-        category: 'factions',
-        tag: 'Amethyst Academy • Indifferent (Field & Backroom)',
-        blade: 'Let them play their continental mage-games, my prince. So long as their wards do not pry into my origins, we have no quarrel.',
-        william: 'Mages clean up their own messes when experiments go wrong. Pay the rate and we\'ll clear your lab.'
-      },
-      {
-        id: 'fac-9',
-        category: 'factions',
-        tag: 'Knights of the Silver Order • Indifferent (Negotiations)',
-        blade: 'Self-righteous tin cans marching into a crater to burn everything they cannot understand. Tedious company, though their plate armor rings nicely.',
-        william: 'We\'re hunting the same abominations in the ruins. Stay out of our way and we\'ll stay out of yours.'
-      },
-      {
-        id: 'fac-10',
-        category: 'factions',
-        tag: 'Knights of the Silver Order • Indifferent (Field & Backroom)',
-        blade: 'Keep me wrapped in oilcloth when their paladins squint too closely, William. Zealots lack the nuance to appreciate fine elven craftsmanship.',
-        william: 'I don\'t care about Elyria or your crusade. Point us at the beasts and keep your inquisitors off our backs.'
-      },
-
-      // Cal
-      {
-        id: 'cal-1',
-        category: 'cal',
-        tag: 'Stoic Ranger',
-        blade: 'A quiet human. Rare, and mildly refreshing. Keep him downwind of our enemies, William—his arrows make a lovely appetizer before I take the main course.'
-      },
-      {
-        id: 'cal-2',
-        category: 'cal',
-        tag: 'Vanguard',
-        blade: 'Look at how he watches the treeline. He expects an ambush. Good. Let him take the first arrow so you do not have to.'
-      },
-      {
-        id: 'cal-3',
-        category: 'cal',
-        tag: 'Tracker',
-        blade: 'The ranger speaks little, which means he is either wise or entirely empty-headed. Either way, he knows how to find things that bleed. Use him.'
-      },
-      {
-        id: 'cal-4',
-        category: 'cal',
-        tag: 'Sheepdog',
-        blade: 'Do not let his brooding fool you, my prince. He is merely a sheepdog. Useful for keeping the wolves at bay, though entirely lacking in ambition.'
-      },
-
-      // Kvothe
-      {
-        id: 'kvothe-1',
-        category: 'kvothe',
-        tag: 'Brash Mage',
-        blade: 'Ah, the little sparks-and-smoke boy is puffing out his chest again. Stand three paces behind him, William; humans who play with fire rarely notice when they are about to singe their allies.'
-      },
-      {
-        id: 'kvothe-2',
-        category: 'kvothe',
-        tag: 'Meat Shield by Ego',
-        blade: 'So much noise, so much pride, and only a few decades of life to spend it all. Flatter his ego, my boy. Let him burn his spells on the rabble while we save our strength for the true threats.'
-      },
-      {
-        id: 'kvothe-3',
-        category: 'kvothe',
-        tag: 'Distraction',
-        blade: 'He thinks himself a master of the arcane because he can conjure a parlor trick. Do not correct him—an overconfident wizard makes a marvelous distraction.'
-      },
-      {
-        id: 'kvothe-4',
-        category: 'kvothe',
-        tag: 'Sidestep',
-        blade: 'Watch the mage closely. If his bravado lures a blade toward your ribs, I expect you to step aside and let him catch it himself.'
-      },
-
-      // Hank the Pandy
-      {
-        id: 'hank-1',
-        category: 'hank',
-        tag: 'Seedy Fighter',
-        blade: 'Now this one I like. No tedious honor, no noble posturing—just a pleasant willingness to wade into the mud. Follow his lead into the dark alleys, William; the best meals are always found in the gutter.'
-      },
-      {
-        id: 'hank-2',
-        category: 'hank',
-        tag: 'Cheap Ale & Steel',
-        blade: 'He drifts like a leaf on a foul stream, yet he knows where the throats are softest. Keep him well-funded with cheap ale, and he will happily stand between you and whatever crawls out of the tavern.'
-      },
-      {
-        id: 'hank-3',
-        category: 'hank',
-        tag: 'Blunt Instrument',
-        blade: 'A creature of base appetites, much like myself, though with far less refinement. Let him start the brawl, my prince, and we shall quietly finish it.'
-      },
-      {
-        id: 'hank-4',
-        category: 'hank',
-        tag: 'Low Company',
-        blade: 'I do not care for the company he keeps, William—their souls taste of cheap gin and desperation—but they are remarkably easy to kill without anyone important noticing.'
-      },
-
-      // Party Observations
-      {
-        id: 'party-1',
-        category: 'party',
-        tag: 'Mortal Pawns',
-        blade: 'Humans burn so brightly and so briefly, William. Do not grow overly attached to these pets; simply ensure they absorb the blows meant for you.'
-      },
-      {
-        id: 'party-2',
-        category: 'party',
-        tag: 'Battle Formation',
-        blade: 'Let the fighter take the front, the ranger take the flanks, and the little wizard make a spectacle of himself. You and I shall wait for the chaos, and then we shall dine.'
+    const ACCENT_THEMES = {
+      crimson: {
+        topBar: 'from-crimson via-crimsonbright to-violet-600',
+        emblem: 'from-crimson/40 to-violet-900/40 border-parchment/30 text-parchment',
+        classBadge: 'bg-crimson/25 text-parchment border-crimsonbright/40',
+        campaignBadge: 'bg-violet-950/60 text-violet-200 border-violet-500/30',
+        cardHover: 'hover:border-parchment/55'
+      },
+      emerald: {
+        topBar: 'from-emerald-700 via-emerald-500 to-amber-500',
+        emblem: 'from-emerald-800/50 to-amber-900/40 border-emerald-400/35 text-emerald-200',
+        classBadge: 'bg-emerald-950/70 text-emerald-200 border-emerald-500/40',
+        campaignBadge: 'bg-amber-950/60 text-amber-200 border-amber-500/30',
+        cardHover: 'hover:border-emerald-400/55'
+      },
+      sapphire: {
+        topBar: 'from-sky-700 via-blue-500 to-indigo-500',
+        emblem: 'from-sky-800/50 to-indigo-900/40 border-sky-400/35 text-sky-200',
+        classBadge: 'bg-sky-950/70 text-sky-200 border-sky-500/40',
+        campaignBadge: 'bg-indigo-950/60 text-indigo-200 border-indigo-500/30',
+        cardHover: 'hover:border-sky-400/55'
+      },
+      amber: {
+        topBar: 'from-amber-700 via-amber-500 to-orange-500',
+        emblem: 'from-amber-800/50 to-orange-900/40 border-amber-400/35 text-parchment',
+        classBadge: 'bg-amber-950/70 text-amber-200 border-amber-500/40',
+        campaignBadge: 'bg-stone-900/80 text-stone-200 border-stone-500/30',
+        cardHover: 'hover:border-amber-400/55'
       }
-    ];
+    };
 
-    // State
+    const FEATURE_BADGE_STYLES = {
+      default: 'bg-white/5 border-white/10 text-slate-200',
+      amber: 'bg-amber-500/10 border-amber-400/30 text-parchment',
+      crimson: 'bg-crimson/20 border-crimsonbright/40 text-rose-200',
+      violet: 'bg-violet-600/20 border-violet-400/40 text-violet-200',
+      emerald: 'bg-emerald-600/20 border-emerald-400/40 text-emerald-200',
+      sky: 'bg-sky-600/20 border-sky-400/40 text-sky-200'
+    };
+
+    // Global App State
+    const BUILTIN_CHARACTERS = Array.isArray(window.GRIMOIRE_BUILTIN_CHARACTERS)
+      ? window.GRIMOIRE_BUILTIN_CHARACTERS
+      : [];
+
+    let customCharacters = [];
+    let activeCharacter = null;
     let activeCategory = 'all';
     let searchQuery = '';
     let searchWholeWord = false;
     let isReadOnlyMode = false;
     let customWhispers = [];
-    const localMutationListeners = new Set();
+    let battleState = { checks: {} };
 
-    function notifyLocalMutation() {
-      localMutationListeners.forEach(cb => {
-        try {
-          cb();
-        } catch (err) {
-          console.error('Sync listener error:', err);
-        }
+    const characterMutationListeners = new Set();
+    const rosterMutationListeners = new Set();
+    const characterSelectListeners = new Set();
+
+    function notifyCharacterMutation() {
+      if (!activeCharacter) return;
+      characterMutationListeners.forEach(cb => {
+        try { cb(activeCharacter); } catch (err) { console.error('Character sync listener error:', err); }
       });
     }
 
-    // Load custom whispers safely (with automatic one-time migration from v5)
-    function loadCustomWhispers() {
-      try {
-        let raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (legacyRaw) {
-            const legacyParsed = JSON.parse(legacyRaw);
-            if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(legacyParsed));
-              return legacyParsed;
+    function notifyRosterMutation() {
+      rosterMutationListeners.forEach(cb => {
+        try { cb(); } catch (err) { console.error('Roster sync listener error:', err); }
+      });
+    }
+
+    function notifyCharacterSelected(charObj) {
+      characterSelectListeners.forEach(cb => {
+        try { cb(charObj); } catch (err) { console.error('Character select listener error:', err); }
+      });
+    }
+
+    // Build a clean character object for characters created via the in-app modal
+    function createCustomCharacterModel(formData) {
+      const slugBase = (formData.name || 'hero')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'hero';
+      const id = `${slugBase}-${Date.now().toString(36)}`;
+      const primaryVoice = (formData.primaryVoice || formData.name || 'Character').trim();
+      const secondaryVoice = (formData.secondaryVoice || '').trim();
+      const resName = (formData.resourceName || 'Spell Slots').trim();
+      const resMax = Math.max(1, Math.min(8, parseInt(formData.resourceMax, 10) || 4));
+      const resRest = formData.resourceRest === 'SR' ? 'SR' : 'LR';
+      const ac = (formData.ac || '16').trim();
+      const hp = (formData.hp || '40').trim();
+      const dc = (formData.dc || '14').trim();
+      const atk = (formData.atk || '+6').trim();
+
+      return {
+        id,
+        builtIn: false,
+        custom: true,
+        name: formData.name.trim(),
+        speciesLine: formData.campaign ? `${formData.name.trim()} (${formData.campaign.trim()})` : formData.name.trim(),
+        grimoireTitle: formData.grimoireTitle.trim().toUpperCase(),
+        classBadge: formData.classBadge.trim(),
+        campaignBadge: (formData.campaign || 'Campaign Character').trim(),
+        summary: (formData.summary || `${formData.classBadge.trim()} — ready for quotes, fatalities, and session resource tracking.`).trim(),
+        accent: ACCENT_THEMES[formData.accent] ? formData.accent : 'crimson',
+        voices: {
+          primary: primaryVoice,
+          secondary: secondaryVoice,
+          primarySingular: `${primaryVoice} Quote`,
+          dualLabel: 'Dual-Voice Exchange',
+          fatalityLabel: 'DM Kill Narration',
+          addButtonLabel: 'Add Entry',
+          modalTitle: 'Add to Grimoire',
+          emptyTitle: 'No Entries Yet',
+          emptyMessage: 'No entries match that filter yet. Add a custom quote or fatality to begin.'
+        },
+        storageKeys: {
+          customWhispers: `grimoire_custom_${id}`,
+          battleState: `grimoire_battle_${id}`,
+          linkedUidKey: `grimoire_linked_uid_${id}`
+        },
+        stats: [
+          { label: 'AC', value: ac },
+          { label: 'HP', value: hp },
+          { label: 'Save DC', value: dc },
+          { label: 'Attack', value: atk },
+          { label: resName, value: `${resMax} (${resRest})`, highlight: 'violet' }
+        ],
+        rosterStats: [
+          { label: 'AC', value: ac },
+          { label: 'HP', value: hp },
+          { label: 'DC', value: dc },
+          { label: 'Atk', value: atk }
+        ],
+        featureStrip: { label: '', items: [] },
+        categories: [
+          { id: 'all', label: 'All Entries' },
+          { id: 'combat', label: 'Combat & One-Liners' },
+          { id: 'social', label: 'Roleplay & Social' },
+          { id: 'spells', label: 'Spells & Abilities' },
+          { id: 'fatalities', label: "How'd You Do It? (Fatalities)" },
+          { id: 'party', label: 'Party & NPCs' }
+        ],
+        defaultWhispers: [],
+        battlePlan: {
+          subtitle: `AC ${ac} • ${hp} HP • ${atk} Hit • DC ${dc}`,
+          shortRestToast: 'Short Rest: Short-rest resources restored',
+          longRestToast: 'Long Rest: All resources restored',
+          defaultState: {
+            primaryResource: resMax,
+            heroicInspiration: 1,
+            tempHp: 0,
+            checks: {
+              gearReady: true
             }
-          }
-          return [];
+          },
+          resources: [
+            {
+              key: 'primaryResource',
+              type: 'pips',
+              label: resName,
+              max: resMax,
+              rest: resRest,
+              subtextTemplate: `{current} / {max} Available (${resRest})`,
+              subtextClass: 'text-violet-300',
+              activeClass: 'bg-violet-600/30 border-violet-400 text-violet-200 shadow-[0_0_10px_rgba(124,58,237,0.35)]'
+            },
+            {
+              key: 'heroicInspiration',
+              type: 'pips',
+              label: 'Heroic Inspiration',
+              max: 1,
+              rest: 'LR',
+              subtextAvailable: '1 / 1 Available',
+              subtextExpended: 'Expended',
+              subtextClass: 'text-amber-300',
+              activeClass: 'bg-[#c9a255]/25 border-[#c9a255] text-[#c9a255]'
+            },
+            {
+              key: 'tempHp',
+              type: 'toggle',
+              label: 'Temp HP Buffer',
+              amount: 10,
+              rest: 'LR',
+              activeText: '10 Temp HP Active',
+              inactiveText: '0 Temp HP',
+              activeBtnText: 'Clear Temp HP',
+              inactiveBtnText: '+10 Temp HP',
+              activateToast: 'Temp HP active: +10',
+              clearToast: 'Temp HP cleared'
+            }
+          ],
+          checklist: [
+            {
+              key: 'gearReady',
+              title: 'Weapons, Armor & Spell Focus Ready',
+              descriptionHtml: `Confirm equipment and active buffs before rolling initiative (<strong>AC ${escapeHTML(ac)}</strong>, <strong>${escapeHTML(hp)} HP</strong>).`
+            }
+          ],
+          combatFlow: []
         }
+      };
+    }
+
+    // Roster Persistence
+    function loadCustomCharacters() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_ROSTER_KEY);
+        if (!raw) return [];
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
-        console.error('Failed to read custom whispers from localStorage:', e);
+        console.error('Failed to read custom roster:', e);
+        return [];
+      }
+    }
+
+    function saveCustomCharacters(fromCloud = false) {
+      try {
+        localStorage.setItem(CUSTOM_ROSTER_KEY, JSON.stringify(customCharacters));
+      } catch (e) {
+        console.error('Failed to save custom roster:', e);
+      }
+      if (!fromCloud) {
+        notifyRosterMutation();
+      }
+    }
+
+    function getAllCharacters() {
+      return [...BUILTIN_CHARACTERS, ...customCharacters];
+    }
+
+    function getCharacterStorageKeys(charObj) {
+      if (charObj && charObj.storageKeys) return charObj.storageKeys;
+      const id = charObj ? charObj.id : 'default';
+      return {
+        customWhispers: `grimoire_custom_${id}`,
+        battleState: `grimoire_battle_${id}`,
+        linkedUidKey: `grimoire_linked_uid_${id}`
+      };
+    }
+
+    // Per-Character Whispers Persistence (preserves William's v5 -> v6 migration)
+    function loadCustomWhispersFor(charObj) {
+      const keys = getCharacterStorageKeys(charObj);
+      try {
+        let raw = localStorage.getItem(keys.customWhispers);
+        if (!raw && keys.legacyCustomWhispers) {
+          const legacyRaw = localStorage.getItem(keys.legacyCustomWhispers);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw);
+            if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
+              localStorage.setItem(keys.customWhispers, JSON.stringify(legacyParsed));
+              return legacyParsed;
+            }
+          }
+        }
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        console.error('Failed to read custom whispers:', e);
         return [];
       }
     }
 
     function saveCustomWhispers(fromCloud = false) {
+      if (!activeCharacter) return;
+      const keys = getCharacterStorageKeys(activeCharacter);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customWhispers));
+        localStorage.setItem(keys.customWhispers, JSON.stringify(customWhispers));
       } catch (e) {
-        console.error('Failed to save custom whispers to localStorage:', e);
+        console.error('Failed to save custom whispers:', e);
       }
       if (!fromCloud) {
-        notifyLocalMutation();
+        notifyCharacterMutation();
+      }
+    }
+
+    function normalizeBattleStateFor(charObj, rawState) {
+      const defaults = (charObj && charObj.battlePlan && charObj.battlePlan.defaultState)
+        ? charObj.battlePlan.defaultState
+        : { checks: {} };
+      const defaultChecks = defaults.checks || {};
+      if (!rawState || typeof rawState !== 'object') {
+        return { ...defaults, checks: { ...defaultChecks } };
+      }
+      return {
+        ...defaults,
+        ...rawState,
+        checks: { ...defaultChecks, ...(rawState.checks || {}) }
+      };
+    }
+
+    function loadBattleStateFor(charObj) {
+      const keys = getCharacterStorageKeys(charObj);
+      try {
+        let raw = localStorage.getItem(keys.battleState);
+        if (!raw && keys.legacyBattleState) {
+          const legacyRaw = localStorage.getItem(keys.legacyBattleState);
+          if (legacyRaw) {
+            const migrated = normalizeBattleStateFor(charObj, JSON.parse(legacyRaw));
+            localStorage.setItem(keys.battleState, JSON.stringify(migrated));
+            return migrated;
+          }
+        }
+        if (!raw) return normalizeBattleStateFor(charObj, null);
+        return normalizeBattleStateFor(charObj, JSON.parse(raw));
+      } catch (e) {
+        return normalizeBattleStateFor(charObj, null);
+      }
+    }
+
+    function saveBattleState(fromCloud = false) {
+      if (!activeCharacter) return;
+      const keys = getCharacterStorageKeys(activeCharacter);
+      try {
+        localStorage.setItem(keys.battleState, JSON.stringify(battleState));
+      } catch (e) {
+        console.error('Failed to save battle plan state:', e);
+      }
+      if (!fromCloud) {
+        notifyCharacterMutation();
       }
     }
 
     function getAllWhispers() {
-      return [...customWhispers, ...DEFAULT_WHISPERS];
+      if (!activeCharacter) return [];
+      const defaults = Array.isArray(activeCharacter.defaultWhispers) ? activeCharacter.defaultWhispers : [];
+      return [...customWhispers, ...defaults];
     }
 
-    // Clipboard helper using modern Clipboard API with execCommand fallback for file:// and iframes
+    // Utilities
     function copyToClipboard(text, label = 'Copied to clipboard') {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text)
@@ -1476,7 +1205,7 @@
 
     function escapeHTML(str) {
       if (!str) return '';
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1489,16 +1218,283 @@
     }
 
     function getCategoryLabel(catId) {
-      const found = CATEGORIES.find(c => c.id === catId);
+      if (!activeCharacter) return catId;
+      const found = (activeCharacter.categories || []).find(c => c.id === catId);
       return found ? found.label : catId;
     }
 
-    // Render category tabs with live counts
+    // =========================================================================
+    // CHARACTER SELECTION SCREEN RENDERER
+    // =========================================================================
+    function renderCharacterRoster() {
+      const grid = document.getElementById('characterRosterGrid');
+      const newCharHeaderBtn = document.getElementById('openNewCharHeaderBtn');
+      if (newCharHeaderBtn) {
+        newCharHeaderBtn.classList.toggle('hidden', isReadOnlyMode);
+      }
+
+      const characters = getAllCharacters();
+
+      const cardsHtml = characters.map(charObj => {
+        const theme = ACCENT_THEMES[charObj.accent] || ACCENT_THEMES.crimson;
+        const localCustomCount = loadCustomWhispersFor(charObj).length;
+        const totalEntries = (charObj.defaultWhispers ? charObj.defaultWhispers.length : 0) + localCustomCount;
+        const statPills = (charObj.rosterStats || []).map(s => `
+          <span class="px-2 py-0.5 rounded-md text-[11px] bg-obsidian/90 border border-white/10 text-slate-300">
+            ${escapeHTML(s.label)} <strong class="text-parchment">${escapeHTML(s.value)}</strong>
+          </span>
+        `).join('');
+
+        return `
+          <article
+            data-select-char="${escapeHTML(charObj.id)}"
+            tabindex="0"
+            role="button"
+            class="char-select-card group relative flex flex-col justify-between rounded-2xl bg-cardbg/95 hover:bg-cardhover border border-white/10 ${theme.cardHover} shadow-card hover:shadow-eldritch overflow-hidden transition duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-parchment/50"
+          >
+            <div class="h-1.5 w-full bg-gradient-to-r ${theme.topBar}"></div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div class="space-y-3.5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br ${theme.emblem} border shrink-0">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6L18 12" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p class="text-[11px] font-semibold uppercase tracking-widest text-[#c9a255]">
+                        ${escapeHTML(charObj.grimoireTitle)}
+                      </p>
+                      <h3 class="font-display text-xl font-bold text-parchment leading-tight">
+                        ${escapeHTML(charObj.name)}
+                      </h3>
+                    </div>
+                  </div>
+
+                  ${charObj.custom && !isReadOnlyMode ? `
+                    <button
+                      type="button"
+                      data-delete-char="${escapeHTML(charObj.id)}"
+                      title="Remove custom character"
+                      class="delete-char-btn text-slate-500 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-white/5 transition cursor-pointer shrink-0"
+                    >
+                      Remove
+                    </button>
+                  ` : ''}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full border ${theme.classBadge}">
+                    ${escapeHTML(charObj.classBadge)}
+                  </span>
+                  <span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full border ${theme.campaignBadge}">
+                    ${escapeHTML(charObj.campaignBadge)}
+                  </span>
+                  ${charObj.custom ? `
+                    <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-md bg-emerald-950/70 text-emerald-300 border border-emerald-500/30">
+                      Custom
+                    </span>
+                  ` : ''}
+                </div>
+
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  ${escapeHTML(charObj.summary)}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                  ${statPills}
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                <span class="text-xs text-slate-400">
+                  ${totalEntries} ${totalEntries === 1 ? 'Entry' : 'Entries'} • Battle Plan Ready
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-parchment group-hover:translate-x-0.5 transition">
+                  <span>Open Grimoire</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const addSlotHtml = !isReadOnlyMode ? `
+        <button
+          id="addCharRosterCardBtn"
+          type="button"
+          class="group min-h-[260px] flex flex-col items-center justify-center gap-3 rounded-2xl bg-cardbg/40 hover:bg-cardbg/75 border-2 border-dashed border-white/15 hover:border-parchment/45 p-8 text-center transition duration-200 cursor-pointer"
+        >
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white/5 group-hover:bg-parchment/15 border border-white/15 group-hover:border-parchment/40 text-slate-400 group-hover:text-parchment transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </span>
+          <div>
+            <p class="font-display text-base font-bold text-parchment tracking-wide">Add New Character</p>
+            <p class="text-xs text-slate-400 mt-1 max-w-[230px]">
+              Create another D&amp;D character with their own quotes, fatalities, and Battle Plan tracker.
+            </p>
+          </div>
+        </button>
+      ` : '';
+
+      grid.innerHTML = cardsHtml + addSlotHtml;
+
+      grid.querySelectorAll('.char-select-card').forEach(card => {
+        const charId = card.getAttribute('data-select-char');
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.delete-char-btn')) return;
+          enterCharacter(charId);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            enterCharacter(charId);
+          }
+        });
+      });
+
+      grid.querySelectorAll('.delete-char-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const charId = btn.getAttribute('data-delete-char');
+          const target = customCharacters.find(c => c.id === charId);
+          if (!target) return;
+          if (!confirm(`Remove "${target.name}" from your character roster?`)) return;
+          customCharacters = customCharacters.filter(c => c.id !== charId);
+          saveCustomCharacters();
+          renderCharacterRoster();
+          showToast(`Removed ${target.name} from roster`);
+        });
+      });
+
+      const addCardBtn = document.getElementById('addCharRosterCardBtn');
+      if (addCardBtn) {
+        addCardBtn.addEventListener('click', () => {
+          if (window._newCharModalControls) window._newCharModalControls.openModal();
+        });
+      }
+    }
+
+    // =========================================================================
+    // VIEW SWITCHING (ROSTER <-> ACTIVE CHARACTER)
+    // =========================================================================
+    function renderCharacterHeader(charObj) {
+      const theme = ACCENT_THEMES[charObj.accent] || ACCENT_THEMES.crimson;
+      document.title = `${charObj.grimoireTitle} — ${charObj.name}`;
+
+      const emblem = document.getElementById('charEmblem');
+      emblem.className = `inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br ${theme.emblem} border rune-glow`;
+
+      document.getElementById('charGrimoireTitle').textContent = charObj.grimoireTitle;
+
+      const classBadge = document.getElementById('charClassBadge');
+      classBadge.textContent = charObj.classBadge;
+      classBadge.className = `px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest rounded-full border ${theme.classBadge}`;
+
+      const campaignBadge = document.getElementById('charCampaignBadge');
+      campaignBadge.textContent = charObj.campaignBadge;
+      campaignBadge.className = `px-2.5 py-0.5 text-xs font-medium rounded-full border ${theme.campaignBadge}`;
+
+      const statParts = [`<span class="font-medium text-parchment/90">${escapeHTML(charObj.speciesLine || charObj.name)}</span>`];
+      (charObj.stats || []).forEach(s => {
+        const valClass = s.highlight === 'violet' ? 'text-violet-300' : 'text-parchment';
+        statParts.push(`<span class="text-slate-600">•</span>`);
+        statParts.push(`<span>${escapeHTML(s.label)} <strong class="${valClass}">${escapeHTML(s.value)}</strong></span>`);
+      });
+      document.getElementById('charStatStrip').innerHTML = statParts.join('');
+
+      const featureStrip = document.getElementById('charFeatureStrip');
+      const items = (charObj.featureStrip && Array.isArray(charObj.featureStrip.items))
+        ? charObj.featureStrip.items
+        : [];
+      if (items.length === 0) {
+        featureStrip.classList.add('hidden');
+        featureStrip.innerHTML = '';
+      } else {
+        featureStrip.classList.remove('hidden');
+        const labelHtml = charObj.featureStrip.label
+          ? `<span class="uppercase tracking-wider text-slate-400 font-semibold mr-1">${escapeHTML(charObj.featureStrip.label)}</span>`
+          : '';
+        featureStrip.innerHTML = labelHtml + items.map(it => {
+          const styleClass = FEATURE_BADGE_STYLES[it.style] || FEATURE_BADGE_STYLES.default;
+          return `<span class="px-2 py-0.5 rounded-md border ${styleClass}">${escapeHTML(it.text)}</span>`;
+        }).join('');
+      }
+
+      const voices = charObj.voices || {};
+      document.getElementById('openModalBtnLabel').textContent = voices.addButtonLabel || 'Add Whisper';
+      document.getElementById('whisperModalTitle').textContent = voices.modalTitle || 'Bind a New Whisper';
+      document.getElementById('emptyStateTitle').textContent = voices.emptyTitle || 'No Entries Found';
+      document.getElementById('emptyStateMsg').textContent = voices.emptyMessage || 'Try clearing your filter or search terms.';
+    }
+
+    function enterCharacter(charId) {
+      const charObj = getAllCharacters().find(c => c.id === charId);
+      if (!charObj) return;
+
+      activeCharacter = charObj;
+      activeCategory = 'all';
+      searchQuery = '';
+      searchWholeWord = false;
+
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchInput) searchInput.value = '';
+      if (clearBtn) clearBtn.classList.add('hidden');
+
+      customWhispers = loadCustomWhispersFor(charObj);
+      battleState = loadBattleStateFor(charObj);
+
+      renderCharacterHeader(charObj);
+      if (window._whisperModalControls) window._whisperModalControls.refreshForCharacter(charObj);
+      renderTabs();
+      renderCards();
+      if (window._battleDrawerControls) {
+        window._battleDrawerControls.closeDrawer();
+        window._battleDrawerControls.renderForCharacter(charObj);
+      }
+
+      document.getElementById('characterSelectView').classList.add('hidden');
+      document.getElementById('characterAppView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      notifyCharacterSelected(charObj);
+    }
+
+    function showCharacterSelect() {
+      if (window._battleDrawerControls) {
+        window._battleDrawerControls.closeDrawer();
+      }
+      if (window._whisperModalControls && window._whisperModalControls.isModalOpen()) {
+        window._whisperModalControls.closeModal();
+      }
+      activeCharacter = null;
+      document.title = 'Grimoire Companion — Character Select';
+      document.getElementById('characterAppView').classList.add('hidden');
+      document.getElementById('characterSelectView').classList.remove('hidden');
+      renderCharacterRoster();
+      notifyCharacterSelected(null);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // ACTIVE CHARACTER TABS & CARDS RENDERER
+    // =========================================================================
     function renderTabs() {
+      if (!activeCharacter) return;
       const container = document.getElementById('categoryTabs');
       const allItems = getAllWhispers();
+      const categories = activeCharacter.categories || [{ id: 'all', label: 'All Entries' }];
 
-      container.innerHTML = CATEGORIES.map(cat => {
+      container.innerHTML = categories.map(cat => {
         const count = cat.id === 'all'
           ? allItems.length
           : allItems.filter(item => item.category === cat.id).length;
@@ -1507,7 +1503,7 @@
         return `
           <button
             type="button"
-            data-cat="${cat.id}"
+            data-cat="${escapeHTML(cat.id)}"
             class="cat-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer ${
               isActive
                 ? 'tab-pill-active font-semibold'
@@ -1533,11 +1529,17 @@
       });
     }
 
-    // Render cards grid
     function renderCards() {
+      if (!activeCharacter) return;
       const grid = document.getElementById('cardsGrid');
       const emptyState = document.getElementById('emptyState');
       const summary = document.getElementById('resultsSummary');
+      const voices = activeCharacter.voices || {};
+      const primaryVoice = voices.primary || activeCharacter.name;
+      const secondaryVoice = voices.secondary || '';
+      const primarySingular = voices.primarySingular || 'Quote';
+      const dualLabel = voices.dualLabel || 'Dual-Voice Exchange';
+      const fatalityLabel = voices.fatalityLabel || 'DM Kill Narration';
 
       const allItems = getAllWhispers();
       const q = searchQuery.trim().toLowerCase();
@@ -1579,12 +1581,14 @@
         const isDualVoice = Boolean(item.william && item.william.trim().length > 0);
         const isCustom = Boolean(item.custom);
 
-        // Accent styles based on card type
         const borderAccent = isFatality
           ? 'border-crimsonbright/35 hover:border-crimsonbright/70'
           : isDualVoice
             ? 'border-violet-500/25 hover:border-parchment/45'
             : 'border-white/10 hover:border-parchment/40';
+
+        const shortPrimary = primaryVoice.replace(/^The\s+/i, '');
+        const shortSecondary = secondaryVoice || 'Response';
 
         return `
           <article class="group flex flex-col justify-between rounded-2xl bg-cardbg/95 hover:bg-cardhover border ${borderAccent} p-5 shadow-card hover:shadow-eldritch transition duration-200">
@@ -1619,8 +1623,8 @@
                   <button
                     type="button"
                     data-delete-id="${escapeHTML(item.id)}"
-                    title="Delete custom whisper"
-                    class="delete-custom-btn text-slate-500 hover:text-rose-400 text-xs px-1.5 py-0.5 rounded transition"
+                    title="Delete custom entry"
+                    class="delete-custom-btn text-slate-500 hover:text-rose-400 text-xs px-1.5 py-0.5 rounded transition cursor-pointer"
                   >
                     Delete
                   </button>
@@ -1639,22 +1643,21 @@
                 </div>
               ` : isDualVoice ? `
                 <div class="space-y-3.5">
-                  <!-- The Blade -->
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <span class="text-[11px] font-bold uppercase tracking-widest text-parchment/90">The Blade</span>
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-parchment/90">${escapeHTML(primaryVoice)}</span>
                       <button
                         type="button"
                         data-copy-type="blade"
                         data-id="${escapeHTML(item.id)}"
-                        title="Copy The Blade's line"
-                        class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-parchment px-1.5 py-0.5 rounded hover:bg-white/5 transition"
+                        title="Copy ${escapeHTML(primaryVoice)}'s line"
+                        class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-parchment px-1.5 py-0.5 rounded hover:bg-white/5 transition cursor-pointer"
                       >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                           <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
                         </svg>
-                        <span>Blade</span>
+                        <span>${escapeHTML(shortPrimary)}</span>
                       </button>
                     </div>
                     <p class="font-serif italic text-lg sm:text-[19px] leading-snug text-parchment">
@@ -1664,22 +1667,21 @@
 
                   <hr class="blade-divider" />
 
-                  <!-- William -->
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">William</span>
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">${escapeHTML(shortSecondary)}</span>
                       <button
                         type="button"
                         data-copy-type="william"
                         data-id="${escapeHTML(item.id)}"
-                        title="Copy William's line"
-                        class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/5 transition"
+                        title="Copy ${escapeHTML(shortSecondary)}'s line"
+                        class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/5 transition cursor-pointer"
                       >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                           <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
                         </svg>
-                        <span>William</span>
+                        <span>${escapeHTML(shortSecondary)}</span>
                       </button>
                     </div>
                     <p class="text-sm sm:text-[15px] font-medium leading-relaxed text-steel">
@@ -1689,7 +1691,7 @@
                 </div>
               ` : `
                 <div>
-                  <span class="block text-[11px] font-bold uppercase tracking-widest text-parchment/80 mb-1.5">The Blade</span>
+                  <span class="block text-[11px] font-bold uppercase tracking-widest text-parchment/80 mb-1.5">${escapeHTML(primaryVoice)}</span>
                   <p class="font-serif italic text-lg sm:text-[19px] leading-relaxed text-parchment">
                     “${escapeHTML(item.blade)}”
                   </p>
@@ -1700,7 +1702,7 @@
             <!-- Card Footer -->
             <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
               <span class="text-[11px] text-slate-500 truncate">
-                ${isDualVoice ? 'Dual-Voice Exchange' : isFatality ? 'DM Kill Narration' : 'Patron Whisper'}
+                ${escapeHTML(isDualVoice ? dualLabel : isFatality ? fatalityLabel : primarySingular)}
               </span>
               <button
                 type="button"
@@ -1719,7 +1721,6 @@
         `;
       }).join('');
 
-      // Attach copy listeners
       grid.querySelectorAll('.main-copy-btn, .single-copy-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-id');
@@ -1730,23 +1731,23 @@
           if (type === 'both' && item.william) {
             const prefix = item.tag ? `[${item.tag}]\n` : '';
             copyToClipboard(
-              `${prefix}The Blade: "${item.blade}"\nWilliam: "${item.william}"`,
+              `${prefix}${primaryVoice}: "${item.blade}"\n${secondaryVoice || 'Response'}: "${item.william}"`,
               'Copied exchange to clipboard'
             );
           } else if (type === 'william' && item.william) {
-            copyToClipboard(`"${item.william}"`, "Copied William's line");
+            copyToClipboard(`"${item.william}"`, `Copied ${secondaryVoice || 'response'} line`);
           } else if (item.category === 'fatalities') {
             const prefix = item.tag ? `${item.tag}: ` : '';
             copyToClipboard(`${prefix}${item.blade}`, 'Copied fatality description');
           } else {
-            copyToClipboard(`"${item.blade}"`, "Copied The Blade's whisper");
+            copyToClipboard(`"${item.blade}"`, `Copied ${primaryVoice}'s quote`);
           }
         });
       });
 
-      // Attach delete listeners for custom entries
       grid.querySelectorAll('.delete-custom-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (isReadOnlyMode) return;
           const id = btn.getAttribute('data-delete-id');
           customWhispers = customWhispers.filter(w => w.id !== id);
           saveCustomWhispers();
@@ -1757,8 +1758,10 @@
       });
     }
 
-    // Populate Modal Category Select & Dynamic Form Labels
-    function initModal() {
+    // =========================================================================
+    // MODALS (ADD WHISPER & FORGE NEW CHARACTER)
+    // =========================================================================
+    function initWhisperModal() {
       const modal = document.getElementById('whisperModal');
       const openBtn = document.getElementById('openModalBtn');
       const closeBtn = document.getElementById('closeModalBtn');
@@ -1767,44 +1770,52 @@
       const catSelect = document.getElementById('whisperCategory');
       const tagInput = document.getElementById('whisperTag');
       const primaryLabel = document.getElementById('primaryQuoteLabel');
+      const secondaryLabel = document.getElementById('secondaryQuoteLabel');
       const bladeInput = document.getElementById('bladeQuoteInput');
       const williamWrapper = document.getElementById('williamFieldWrapper');
       const williamInput = document.getElementById('williamQuoteInput');
 
-      catSelect.innerHTML = CATEGORIES
-        .filter(c => c.id !== 'all')
-        .map(c => `<option value="${c.id}">${escapeHTML(c.label)}</option>`)
-        .join('');
-
       function updateModalFieldsForCategory() {
+        if (!activeCharacter) return;
         const val = catSelect.value;
+        const voices = activeCharacter.voices || {};
+        const primary = voices.primary || activeCharacter.name;
+        const secondary = voices.secondary || '';
+        const hasSecondary = secondary.length > 0;
+
         if (val === 'fatalities') {
           primaryLabel.textContent = 'Fatality Description ("How\'d You Do It?")';
-          bladeInput.placeholder = 'Describe William\'s brutal finishing blow in detail...';
-          tagInput.placeholder = 'e.g., Longsword (Eldritch Smite), Spirit Shroud...';
+          bladeInput.placeholder = `Describe ${activeCharacter.name}'s finishing blow in detail...`;
+          tagInput.placeholder = 'e.g., Weapon, Spell, Finisher...';
           williamWrapper.classList.add('hidden');
           williamInput.value = '';
-        } else if (val === 'factions') {
-          primaryLabel.textContent = "The Blade's Counsel";
-          bladeInput.placeholder = 'What does the sword whisper about this Drakkenheim faction?';
-          tagInput.placeholder = 'e.g., The Hooded Lanterns • Negotiations';
-          williamWrapper.classList.remove('hidden');
-        } else if (['spells', 'features', 'feats'].includes(val)) {
-          primaryLabel.textContent = "The Blade's Whisper";
-          bladeInput.placeholder = 'What does the patron whisper when using this spell or invocation?';
-          tagInput.placeholder = 'e.g., Spirit Shroud, Summon Fey, Equipped Shield...';
-          williamWrapper.classList.remove('hidden');
         } else {
-          primaryLabel.textContent = "The Blade's Whisper";
-          bladeInput.placeholder = 'Enter the patron\'s scheming whisper...';
-          tagInput.placeholder = 'e.g., Court Intrigue, Bloodlust, Campfire...';
-          williamWrapper.classList.remove('hidden');
+          primaryLabel.textContent = `${primary}'s Line`;
+          bladeInput.placeholder = `Enter ${primary}'s quote or whisper...`;
+          tagInput.placeholder = 'e.g., Spell, Feature, Faction, Encounter...';
+          if (hasSecondary) {
+            secondaryLabel.textContent = `${secondary}'s Response (Optional — Dual-Voice Cards)`;
+            williamInput.placeholder = `Enter ${secondary}'s reply...`;
+            williamWrapper.classList.remove('hidden');
+          } else {
+            williamWrapper.classList.add('hidden');
+            williamInput.value = '';
+          }
         }
+      }
+
+      function refreshForCharacter(charObj) {
+        const cats = (charObj.categories || []).filter(c => c.id !== 'all');
+        catSelect.innerHTML = cats
+          .map(c => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.label)}</option>`)
+          .join('');
+        updateModalFieldsForCategory();
       }
 
       catSelect.addEventListener('change', updateModalFieldsForCategory);
 
       openBtn.addEventListener('click', () => {
+        if (isReadOnlyMode || !activeCharacter) return;
         if (activeCategory !== 'all') {
           catSelect.value = activeCategory;
         }
@@ -1828,6 +1839,7 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (isReadOnlyMode || !activeCharacter) return;
         const category = catSelect.value;
         const tag = tagInput.value.trim();
         const blade = bladeInput.value.trim();
@@ -1854,13 +1866,73 @@
         renderTabs();
         renderCards();
         closeModal();
-        showToast('New whisper bound to grimoire');
+        showToast('New entry saved to grimoire');
       });
 
-      return { closeModal, isModalOpen };
+      return { closeModal, isModalOpen, refreshForCharacter };
     }
 
-    // Search & Reset Handlers
+    function initNewCharacterModal() {
+      const modal = document.getElementById('newCharacterModal');
+      const openBtn = document.getElementById('openNewCharHeaderBtn');
+      const closeBtn = document.getElementById('closeNewCharModalBtn');
+      const cancelBtn = document.getElementById('cancelNewCharModalBtn');
+      const form = document.getElementById('newCharacterForm');
+
+      const openModal = () => {
+        if (isReadOnlyMode) return;
+        modal.classList.remove('hidden');
+        document.getElementById('newCharName').focus();
+      };
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        form.reset();
+      };
+
+      const isModalOpen = () => !modal.classList.contains('hidden');
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isReadOnlyMode) return;
+        const newChar = createCustomCharacterModel({
+          name: document.getElementById('newCharName').value,
+          grimoireTitle: document.getElementById('newCharGrimoire').value,
+          classBadge: document.getElementById('newCharClass').value,
+          campaign: document.getElementById('newCharCampaign').value,
+          summary: document.getElementById('newCharSummary').value,
+          ac: document.getElementById('newCharAc').value,
+          hp: document.getElementById('newCharHp').value,
+          dc: document.getElementById('newCharDc').value,
+          atk: document.getElementById('newCharAtk').value,
+          resourceName: document.getElementById('newCharResourceName').value,
+          resourceMax: document.getElementById('newCharResourceMax').value,
+          resourceRest: document.getElementById('newCharResourceRest').value,
+          primaryVoice: document.getElementById('newCharPrimaryVoice').value,
+          secondaryVoice: document.getElementById('newCharSecondaryVoice').value,
+          accent: document.getElementById('newCharAccent').value
+        });
+
+        customCharacters.push(newChar);
+        saveCustomCharacters();
+        renderCharacterRoster();
+        closeModal();
+        showToast(`${newChar.name} added to roster`);
+      });
+
+      return { openModal, closeModal, isModalOpen };
+    }
+
+    // =========================================================================
+    // SEARCH & RESET HANDLERS
+    // =========================================================================
     function initSearch() {
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
@@ -1893,265 +1965,23 @@
       });
     }
 
-    // Tactical Battle Plan Drawer & Session Resource Tracker
-    function initBattlePlanDrawer(modalControls) {
+    // =========================================================================
+    // DATA-DRIVEN TACTICAL BATTLE PLAN DRAWER (SIDE-BY-SIDE ON DESKTOP)
+    // =========================================================================
+    function initBattlePlanDrawer(modalControls, newCharModalControls) {
       const openBtn = document.getElementById('openBattlePlanBtn');
       const closeBtn = document.getElementById('closeBattlePlanBtn');
       const overlay = document.getElementById('battlePlanOverlay');
       const drawer = document.getElementById('battlePlanDrawer');
       const shortRestBtn = document.getElementById('shortRestBtn');
       const longRestBtn = document.getElementById('longRestBtn');
-      const toggleAgathysBtn = document.getElementById('toggleAgathysBtn');
-
-      const defaultBattleState = {
-        pactSlots: 2,
-        curse: 1,
-        cunning: 1,
-        misty: 2,
-        bless: 1,
-        tempHp: 0,
-        checks: {
-          shieldEquipped: true,
-          pactBond: true,
-          agathysBuff: false,
-          partyFormation: false
-        }
-      };
-
-      function normalizeBattleState(rawState) {
-        if (!rawState || typeof rawState !== 'object') {
-          return { ...defaultBattleState, checks: { ...defaultBattleState.checks } };
-        }
-        return {
-          ...defaultBattleState,
-          ...rawState,
-          checks: { ...defaultBattleState.checks, ...(rawState.checks || {}) }
-        };
-      }
-
-      function loadBattleState() {
-        try {
-          let raw = localStorage.getItem(BATTLE_STATE_KEY);
-          if (!raw) {
-            const legacyRaw = localStorage.getItem(LEGACY_BATTLE_STATE_KEY);
-            if (legacyRaw) {
-              const migrated = normalizeBattleState(JSON.parse(legacyRaw));
-              localStorage.setItem(BATTLE_STATE_KEY, JSON.stringify(migrated));
-              return migrated;
-            }
-            return normalizeBattleState(null);
-          }
-          return normalizeBattleState(JSON.parse(raw));
-        } catch (e) {
-          return normalizeBattleState(null);
-        }
-      }
-
-      let battleState = loadBattleState();
-
-      function saveBattleState(fromCloud = false) {
-        try {
-          localStorage.setItem(BATTLE_STATE_KEY, JSON.stringify(battleState));
-        } catch (e) {
-          console.error('Failed to save battle plan state:', e);
-        }
-        if (!fromCloud) {
-          notifyLocalMutation();
-        }
-      }
-
-      function renderPipGroup(containerId, current, max, activeColorClass, onToggle) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        container.innerHTML = '';
-
-        for (let i = 0; i < max; i++) {
-          const isAvailable = i < current;
-          const pip = document.createElement('button');
-          pip.type = 'button';
-          pip.disabled = isReadOnlyMode;
-          pip.title = isReadOnlyMode
-            ? 'Read-only viewer mode'
-            : (isAvailable ? 'Click to expend' : 'Click to restore');
-          pip.className = `w-6 h-6 rounded-lg border flex items-center justify-center transition ${
-            isReadOnlyMode ? 'cursor-default opacity-80' : 'cursor-pointer'
-          } ${
-            isAvailable
-              ? activeColorClass
-              : 'bg-obsidian border-white/15 text-slate-600 hover:border-white/30'
-          }`;
-          pip.innerHTML = isAvailable
-            ? '<span class="w-2.5 h-2.5 rounded-full bg-current shadow-sm"></span>'
-            : '<span class="w-2 h-2 rounded-full border border-slate-600"></span>';
-
-          pip.addEventListener('click', () => {
-            if (isReadOnlyMode) return;
-            onToggle(i);
-          });
-          container.appendChild(pip);
-        }
-      }
-
-      function renderBattleTracker() {
-        const subtitle = document.getElementById('resourceTrackerSubtitle');
-        if (subtitle) {
-          subtitle.textContent = isReadOnlyMode
-            ? 'Read-only view (live owner state)'
-            : 'Click rune pips to expend or restore';
-        }
-
-        [shortRestBtn, longRestBtn, toggleAgathysBtn].forEach(btn => {
-          btn.disabled = isReadOnlyMode;
-          btn.classList.toggle('opacity-45', isReadOnlyMode);
-          btn.classList.toggle('cursor-not-allowed', isReadOnlyMode);
-          btn.classList.toggle('cursor-pointer', !isReadOnlyMode);
-        });
-
-        // Pact Slots
-        document.getElementById('pactSlotsLabel').textContent = `${battleState.pactSlots} / 2 Available (SR)`;
-        renderPipGroup(
-          'pactSlotPips',
-          battleState.pactSlots,
-          2,
-          'bg-violet-600/30 border-violet-400 text-violet-200 shadow-[0_0_10px_rgba(124,58,237,0.35)]',
-          (idx) => {
-            battleState.pactSlots = idx < battleState.pactSlots ? battleState.pactSlots - 1 : battleState.pactSlots + 1;
-            saveBattleState();
-            renderBattleTracker();
-          }
-        );
-
-        // Hexblade's Curse
-        document.getElementById('curseLabel').textContent = `${battleState.curse} / 1 Available (SR)`;
-        renderPipGroup(
-          'cursePips',
-          battleState.curse,
-          1,
-          'bg-crimson/40 border-crimsonbright text-rose-200 shadow-[0_0_10px_rgba(196,43,63,0.35)]',
-          () => {
-            battleState.curse = battleState.curse === 1 ? 0 : 1;
-            saveBattleState();
-            renderBattleTracker();
-          }
-        );
-
-        // Magical Cunning
-        document.getElementById('cunningLabel').textContent = battleState.cunning ? '1 / 1 Available (LR)' : 'Expended (LR)';
-        renderPipGroup(
-          'cunningPips',
-          battleState.cunning,
-          1,
-          'bg-[#c9a255]/25 border-[#c9a255] text-[#c9a255]',
-          () => {
-            if (battleState.cunning === 1) {
-              battleState.cunning = 0;
-              if (battleState.pactSlots < 2) {
-                battleState.pactSlots += 1;
-                showToast('Magical Cunning: +1 Pact Slot restored');
-              }
-            } else {
-              battleState.cunning = 1;
-            }
-            saveBattleState();
-            renderBattleTracker();
-          }
-        );
-
-        // Free Misty Step
-        document.getElementById('mistyLabel').textContent = `${battleState.misty} / 2 (Fey + Elf • LR)`;
-        renderPipGroup(
-          'mistyPips',
-          battleState.misty,
-          2,
-          'bg-sky-500/25 border-sky-400 text-sky-200',
-          (idx) => {
-            battleState.misty = idx < battleState.misty ? battleState.misty - 1 : battleState.misty + 1;
-            saveBattleState();
-            renderBattleTracker();
-          }
-        );
-
-        // Free Bless
-        document.getElementById('blessLabel').textContent = `${battleState.bless} / 1 (Fey Touched • LR)`;
-        renderPipGroup(
-          'blessPips',
-          battleState.bless,
-          1,
-          'bg-amber-500/25 border-amber-400 text-parchment',
-          () => {
-            battleState.bless = battleState.bless === 1 ? 0 : 1;
-            saveBattleState();
-            renderBattleTracker();
-          }
-        );
-
-        // Temp HP / Armor of Agathys
-        const tempHpLabel = document.getElementById('tempHpLabel');
-        tempHpLabel.textContent = battleState.tempHp > 0
-          ? `${battleState.tempHp} Temp HP (15 Cold Thorns)`
-          : '0 Temp HP';
-        toggleAgathysBtn.textContent = battleState.tempHp > 0 ? 'Clear Temp HP' : '+15 Temp HP';
-
-        // Checkboxes
-        document.querySelectorAll('.setup-checkbox').forEach(cb => {
-          const key = cb.getAttribute('data-check-key');
-          cb.checked = Boolean(battleState.checks[key]);
-          cb.disabled = isReadOnlyMode;
-        });
-      }
-
-      toggleAgathysBtn.addEventListener('click', () => {
-        if (isReadOnlyMode) return;
-        if (battleState.tempHp > 0) {
-          battleState.tempHp = 0;
-          battleState.checks.agathysBuff = false;
-          showToast('Armor of Agathys cleared');
-        } else {
-          battleState.tempHp = 15;
-          battleState.checks.agathysBuff = true;
-          showToast('Armor of Agathys active: +15 Temp HP');
-        }
-        saveBattleState();
-        renderBattleTracker();
-      });
-
-      document.querySelectorAll('.setup-checkbox').forEach(cb => {
-        cb.addEventListener('change', () => {
-          if (isReadOnlyMode) return;
-          const key = cb.getAttribute('data-check-key');
-          battleState.checks[key] = cb.checked;
-          saveBattleState();
-        });
-      });
-
-      shortRestBtn.addEventListener('click', () => {
-        if (isReadOnlyMode) return;
-        battleState.pactSlots = 2;
-        battleState.curse = 1;
-        saveBattleState();
-        renderBattleTracker();
-        showToast('Short Rest: Pact Slots & Hexblade\'s Curse restored');
-      });
-
-      longRestBtn.addEventListener('click', () => {
-        if (isReadOnlyMode) return;
-        battleState.pactSlots = 2;
-        battleState.curse = 1;
-        battleState.cunning = 1;
-        battleState.misty = 2;
-        battleState.bless = 1;
-        battleState.tempHp = 0;
-        battleState.checks.agathysBuff = false;
-        saveBattleState();
-        renderBattleTracker();
-        showToast('Long Rest: All slots, feats, and curses restored');
-      });
 
       function isDrawerOpen() {
         return drawer.getAttribute('aria-hidden') === 'false';
       }
 
       function openDrawer() {
+        if (!activeCharacter) return;
         document.body.classList.add('battle-plan-open');
         openBtn.classList.add('battle-btn-active');
         openBtn.setAttribute('aria-expanded', 'true');
@@ -2179,99 +2009,337 @@
         }, 300);
       }
 
-      openBtn.addEventListener('click', () => {
-        if (isDrawerOpen()) {
-          closeDrawer();
-        } else {
-          openDrawer();
+      function bindQuickJumpButtons() {
+        drawer.querySelectorAll('.quick-jump-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const query = btn.getAttribute('data-jump-query') || '';
+            const wholeWord = btn.getAttribute('data-jump-word') === 'true';
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            activeCategory = 'all';
+            searchQuery = query;
+            searchWholeWord = wholeWord;
+            searchInput.value = query;
+            clearBtn.classList.toggle('hidden', query.length === 0);
+
+            renderTabs();
+            renderCards();
+
+            // On desktop (lg+), keep Battle Plan docked open side-by-side while browsing quotes
+            if (window.innerWidth < 1024) {
+              closeDrawer();
+            } else {
+              const summaryEl = document.getElementById('resultsSummary');
+              if (summaryEl) {
+                summaryEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            }
+            showToast(`Filtered whispers for "${query}"`);
+          });
+        });
+      }
+
+      function renderBattleTracker() {
+        if (!activeCharacter || !activeCharacter.battlePlan) return;
+        const bp = activeCharacter.battlePlan;
+
+        const subtitle = document.getElementById('resourceTrackerSubtitle');
+        if (subtitle) {
+          subtitle.textContent = isReadOnlyMode
+            ? 'Read-only view (live owner state)'
+            : 'Click rune pips to expend or restore';
         }
+
+        [shortRestBtn, longRestBtn].forEach(btn => {
+          btn.disabled = isReadOnlyMode;
+          btn.classList.toggle('opacity-45', isReadOnlyMode);
+          btn.classList.toggle('cursor-not-allowed', isReadOnlyMode);
+          btn.classList.toggle('cursor-pointer', !isReadOnlyMode);
+        });
+
+        const grid = document.getElementById('battleResourcesGrid');
+        grid.innerHTML = '';
+
+        (bp.resources || []).forEach(res => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-obsidian/90 border border-white/10';
+
+          const left = document.createElement('div');
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'font-semibold text-slate-200 block';
+          titleSpan.textContent = res.label;
+
+          const subSpan = document.createElement('span');
+          subSpan.className = `text-[11px] ${res.subtextClass || 'text-slate-400'}`;
+
+          left.appendChild(titleSpan);
+          left.appendChild(subSpan);
+          card.appendChild(left);
+
+          if (res.type === 'toggle') {
+            const currentVal = Number(battleState[res.key] || 0);
+            const isActive = currentVal > 0;
+            subSpan.className = 'text-[11px] text-cyan-300';
+            subSpan.textContent = isActive ? (res.activeText || `${currentVal} Active`) : (res.inactiveText || '0');
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = isReadOnlyMode;
+            btn.textContent = isActive ? (res.activeBtnText || 'Clear') : (res.inactiveBtnText || `+${res.amount || 10}`);
+            btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-200 border border-cyan-500/35 transition shrink-0 ${
+              isReadOnlyMode ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
+            }`;
+            btn.addEventListener('click', () => {
+              if (isReadOnlyMode) return;
+              if (Number(battleState[res.key] || 0) > 0) {
+                battleState[res.key] = 0;
+                if (res.linkedCheckKey) battleState.checks[res.linkedCheckKey] = false;
+                if (res.clearToast) showToast(res.clearToast);
+              } else {
+                battleState[res.key] = res.amount || 10;
+                if (res.linkedCheckKey) battleState.checks[res.linkedCheckKey] = true;
+                if (res.activateToast) showToast(res.activateToast);
+              }
+              saveBattleState();
+              renderBattleTracker();
+            });
+            card.appendChild(btn);
+          } else {
+            const max = res.max || 1;
+            const current = Math.max(0, Math.min(max, Number(battleState[res.key] ?? max)));
+            if (res.subtextAvailable && res.subtextExpended) {
+              subSpan.textContent = current > 0 ? res.subtextAvailable : res.subtextExpended;
+            } else if (res.subtextTemplate) {
+              subSpan.textContent = res.subtextTemplate
+                .replace('{current}', String(current))
+                .replace('{max}', String(max));
+            } else {
+              subSpan.textContent = `${current} / ${max}`;
+            }
+
+            const pipsWrap = document.createElement('div');
+            pipsWrap.className = 'flex flex-wrap items-center justify-end gap-1.5';
+
+            for (let i = 0; i < max; i++) {
+              const isAvailable = i < current;
+              const pip = document.createElement('button');
+              pip.type = 'button';
+              pip.disabled = isReadOnlyMode;
+              pip.title = isReadOnlyMode
+                ? 'Read-only viewer mode'
+                : (isAvailable ? 'Click to expend' : 'Click to restore');
+              pip.className = `w-6 h-6 rounded-lg border flex items-center justify-center transition ${
+                isReadOnlyMode ? 'cursor-default opacity-80' : 'cursor-pointer'
+              } ${
+                isAvailable
+                  ? (res.activeClass || 'bg-violet-600/30 border-violet-400 text-violet-200')
+                  : 'bg-obsidian border-white/15 text-slate-600 hover:border-white/30'
+              }`;
+              pip.innerHTML = isAvailable
+                ? '<span class="w-2.5 h-2.5 rounded-full bg-current shadow-sm"></span>'
+                : '<span class="w-2 h-2 rounded-full border border-slate-600"></span>';
+
+              pip.addEventListener('click', () => {
+                if (isReadOnlyMode) return;
+                const prev = Number(battleState[res.key] ?? max);
+                const next = i < prev ? prev - 1 : prev + 1;
+                battleState[res.key] = Math.max(0, Math.min(max, next));
+
+                // Optional side-effect (e.g. William's Magical Cunning restoring +1 Pact Slot)
+                if (res.onExpendRestore && next < prev) {
+                  const eff = res.onExpendRestore;
+                  const targetCurr = Number(battleState[eff.targetKey] ?? 0);
+                  if (targetCurr < eff.targetMax) {
+                    battleState[eff.targetKey] = Math.min(eff.targetMax, targetCurr + (eff.amount || 1));
+                    if (eff.toast) showToast(eff.toast);
+                  }
+                }
+
+                saveBattleState();
+                renderBattleTracker();
+              });
+              pipsWrap.appendChild(pip);
+            }
+            card.appendChild(pipsWrap);
+          }
+
+          grid.appendChild(card);
+        });
+
+        // Sync setup checkboxes state & read-only status
+        document.querySelectorAll('.setup-checkbox').forEach(cb => {
+          const key = cb.getAttribute('data-check-key');
+          cb.checked = Boolean(battleState.checks && battleState.checks[key]);
+          cb.disabled = isReadOnlyMode;
+        });
+      }
+
+      function renderForCharacter(charObj) {
+        const bp = charObj.battlePlan || {};
+        document.getElementById('battlePlanSubtitle').textContent = bp.subtitle || charObj.classBadge || '';
+
+        // Setup Checklist
+        const checklistSection = document.getElementById('battleChecklistSection');
+        const checklistContainer = document.getElementById('battleChecklistContainer');
+        const checklist = Array.isArray(bp.checklist) ? bp.checklist : [];
+
+        if (checklist.length === 0) {
+          checklistSection.classList.add('hidden');
+          checklistContainer.innerHTML = '';
+        } else {
+          checklistSection.classList.remove('hidden');
+          checklistContainer.innerHTML = checklist.map(item => `
+            <label class="flex items-start gap-3 p-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-[#c9a255]/40 cursor-pointer transition">
+              <input type="checkbox" data-check-key="${escapeHTML(item.key)}" class="setup-checkbox mt-0.5 w-4 h-4 rounded accent-[#c9a255] cursor-pointer" />
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-semibold text-parchment">${escapeHTML(item.title)}</span>
+                  ${item.jumpQuery ? `
+                    <button type="button" data-jump-query="${escapeHTML(item.jumpQuery)}" class="quick-jump-btn text-[11px] text-violet-300 hover:text-parchment underline cursor-pointer">
+                      Quote →
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="text-xs text-slate-300 mt-0.5">${item.descriptionHtml || ''}</p>
+              </div>
+            </label>
+          `).join('');
+
+          checklistContainer.querySelectorAll('.setup-checkbox').forEach(cb => {
+            cb.addEventListener('change', () => {
+              if (isReadOnlyMode) return;
+              const key = cb.getAttribute('data-check-key');
+              battleState.checks = battleState.checks || {};
+              battleState.checks[key] = cb.checked;
+              saveBattleState();
+            });
+          });
+        }
+
+        // Turn-by-Turn Combat Flow
+        const flowSection = document.getElementById('battleCombatFlowSection');
+        const flowContainer = document.getElementById('battleCombatFlowContainer');
+        const combatFlow = Array.isArray(bp.combatFlow) ? bp.combatFlow : [];
+
+        if (combatFlow.length === 0) {
+          flowSection.classList.add('hidden');
+          flowContainer.innerHTML = '';
+        } else {
+          flowSection.classList.remove('hidden');
+          flowContainer.innerHTML = combatFlow.map(block => `
+            <div class="rounded-2xl bg-cardbg/90 border ${block.cardBorderClass || 'border-white/10'} p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider ${block.badgeClass || 'bg-[#c9a255]/20 text-[#c9a255] border border-[#c9a255]/40'}">
+                  ${escapeHTML(block.title)}
+                </span>
+                ${block.meta ? `<span class="text-[11px] ${block.metaClass || 'text-slate-400'}">${escapeHTML(block.meta)}</span>` : ''}
+              </div>
+              <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                ${(block.bulletsHtml || []).map(b => `<li>${b}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('');
+        }
+
+        bindQuickJumpButtons();
+        renderBattleTracker();
+      }
+
+      shortRestBtn.addEventListener('click', () => {
+        if (isReadOnlyMode || !activeCharacter || !activeCharacter.battlePlan) return;
+        const bp = activeCharacter.battlePlan;
+        (bp.resources || []).forEach(res => {
+          if (res.rest === 'SR' && res.type === 'pips') {
+            battleState[res.key] = res.max;
+          }
+        });
+        saveBattleState();
+        renderBattleTracker();
+        showToast(bp.shortRestToast || 'Short Rest complete');
+      });
+
+      longRestBtn.addEventListener('click', () => {
+        if (isReadOnlyMode || !activeCharacter || !activeCharacter.battlePlan) return;
+        const bp = activeCharacter.battlePlan;
+        (bp.resources || []).forEach(res => {
+          if (res.type === 'pips') {
+            battleState[res.key] = res.max;
+          } else if (res.type === 'toggle') {
+            battleState[res.key] = 0;
+            if (res.linkedCheckKey) {
+              battleState.checks = battleState.checks || {};
+              battleState.checks[res.linkedCheckKey] = false;
+            }
+          }
+        });
+        saveBattleState();
+        renderBattleTracker();
+        showToast(bp.longRestToast || 'Long Rest complete');
+      });
+
+      openBtn.addEventListener('click', () => {
+        if (isDrawerOpen()) closeDrawer();
+        else openDrawer();
       });
       closeBtn.addEventListener('click', closeDrawer);
       overlay.addEventListener('click', closeDrawer);
 
-      // Quick-Jump from Battle Plan badges straight to matching Whispers cards
-      drawer.querySelectorAll('.quick-jump-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const query = btn.getAttribute('data-jump-query') || '';
-          const wholeWord = btn.getAttribute('data-jump-word') === 'true';
-          const searchInput = document.getElementById('searchInput');
-          const clearBtn = document.getElementById('clearSearchBtn');
-
-          activeCategory = 'all';
-          searchQuery = query;
-          searchWholeWord = wholeWord;
-          searchInput.value = query;
-          clearBtn.classList.toggle('hidden', query.length === 0);
-
-          renderTabs();
-          renderCards();
-
-          // On desktop (lg+), keep Battle Plan docked open side-by-side while browsing quotes
-          if (window.innerWidth < 1024) {
-            closeDrawer();
-          } else {
-            const summaryEl = document.getElementById('resultsSummary');
-            if (summaryEl) {
-              summaryEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-          }
-          showToast(`Filtered whispers for "${query}"`);
-        });
-      });
-
-      // Keyboard shortcuts: 'Escape' closes active modal or drawer; 'B' toggles Battle Plan
+      // Keyboard shortcuts: 'Escape' closes active modal or drawer; 'B' toggles Battle Plan inside character view
       document.addEventListener('keydown', (e) => {
         const authGate = document.getElementById('authGateOverlay');
-        if (authGate && !authGate.classList.contains('hidden')) {
-          return;
-        }
+        if (authGate && !authGate.classList.contains('hidden')) return;
 
         const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
         const isTyping = ['input', 'textarea', 'select'].includes(tag);
 
         if (e.key === 'Escape') {
+          if (newCharModalControls && newCharModalControls.isModalOpen()) {
+            newCharModalControls.closeModal();
+            return;
+          }
           if (modalControls && modalControls.isModalOpen()) {
             modalControls.closeModal();
             return;
           }
-          if (drawer.getAttribute('aria-hidden') === 'false') {
+          if (isDrawerOpen()) {
             closeDrawer();
             return;
           }
         }
 
-        if (modalControls && modalControls.isModalOpen()) {
+        if ((modalControls && modalControls.isModalOpen()) || (newCharModalControls && newCharModalControls.isModalOpen())) {
           return;
         }
 
+        if (!activeCharacter) return;
+
         if (!isTyping && (e.key === 'b' || e.key === 'B') && !e.metaKey && !e.ctrlKey && !e.altKey) {
           e.preventDefault();
-          if (drawer.getAttribute('aria-hidden') === 'false') {
-            closeDrawer();
-          } else {
-            openDrawer();
-          }
+          if (isDrawerOpen()) closeDrawer();
+          else openDrawer();
         }
       });
 
-      renderBattleTracker();
-
       return {
-        getBattleState: () => ({ ...battleState, checks: { ...battleState.checks } }),
+        openDrawer,
+        closeDrawer,
+        renderForCharacter,
+        refreshTracker: renderBattleTracker,
         applyCloudBattleState: (cloudBattleState, persistLocal = true) => {
-          battleState = normalizeBattleState(cloudBattleState);
-          if (persistLocal) {
-            saveBattleState(true);
-          }
+          if (!activeCharacter) return;
+          battleState = normalizeBattleStateFor(activeCharacter, cloudBattleState);
+          if (persistLocal) saveBattleState(true);
           renderBattleTracker();
-        },
-        refreshReadOnlyUI: renderBattleTracker
+        }
       };
     }
 
-    // Initialize App
+    // =========================================================================
+    // APP BOOTSTRAP
+    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       // Allow direct local file:// usage without waiting on ES module network imports
       if (location.protocol === 'file:') {
@@ -2279,27 +2347,35 @@
         if (authGate) authGate.classList.add('hidden');
       }
 
-      customWhispers = loadCustomWhispers();
-      renderTabs();
-      renderCards();
-      const modalControls = initModal();
+      customCharacters = loadCustomCharacters();
+
+      const whisperModalControls = initWhisperModal();
+      const newCharModalControls = initNewCharacterModal();
+      window._whisperModalControls = whisperModalControls;
+      window._newCharModalControls = newCharModalControls;
+
       initSearch();
-      const battleControls = initBattlePlanDrawer(modalControls);
+      const battleControls = initBattlePlanDrawer(whisperModalControls, newCharModalControls);
+      window._battleDrawerControls = battleControls;
+
+      document.getElementById('backToRosterBtn').addEventListener('click', showCharacterSelect);
+
+      // Start on Character Selection Screen
+      renderCharacterRoster();
 
       // Expose state bridge for Firebase Cloud Sync & Access Gate module
       window.GrimoireStore = {
-        linkedUidKey: CLOUD_LINKED_UID_KEY,
-        getState: () => ({
+        getActiveCharacter: () => activeCharacter,
+        getCharacterStorageKeys,
+        getActiveState: () => ({
           customWhispers: customWhispers.map(w => ({ ...w })),
-          battleState: battleControls.getBattleState()
+          battleState: { ...battleState, checks: { ...(battleState.checks || {}) } }
         }),
-        applyCloudState: (cloudData, persistLocal = true) => {
-          if (!cloudData || typeof cloudData !== 'object') return;
+        applyActiveCloudState: (cloudData, persistLocal = true) => {
+          if (!activeCharacter || !cloudData || typeof cloudData !== 'object') return;
           if (Array.isArray(cloudData.customWhispers)) {
             customWhispers = cloudData.customWhispers;
-            if (persistLocal) {
-              saveCustomWhispers(true);
-            }
+            if (persistLocal) saveCustomWhispers(true);
             renderTabs();
             renderCards();
           }
@@ -2307,21 +2383,41 @@
             battleControls.applyCloudBattleState(cloudData.battleState, persistLocal);
           }
         },
+        getCustomRoster: () => customCharacters.map(c => ({ ...c })),
+        applyCloudRoster: (cloudChars, persistLocal = true) => {
+          if (!Array.isArray(cloudChars)) return;
+          customCharacters = cloudChars;
+          if (persistLocal) saveCustomCharacters(true);
+          if (!activeCharacter) {
+            renderCharacterRoster();
+          }
+        },
         setReadOnlyMode: (readOnly) => {
           isReadOnlyMode = Boolean(readOnly);
           const openModalBtn = document.getElementById('openModalBtn');
-          if (openModalBtn) {
-            openModalBtn.classList.toggle('hidden', isReadOnlyMode);
+          if (openModalBtn) openModalBtn.classList.toggle('hidden', isReadOnlyMode);
+          if (isReadOnlyMode) {
+            if (whisperModalControls.isModalOpen()) whisperModalControls.closeModal();
+            if (newCharModalControls.isModalOpen()) newCharModalControls.closeModal();
           }
-          if (isReadOnlyMode && modalControls && modalControls.isModalOpen()) {
-            modalControls.closeModal();
+          renderCharacterRoster();
+          if (activeCharacter) {
+            renderCards();
+            battleControls.refreshTracker();
           }
-          renderCards();
-          battleControls.refreshReadOnlyUI();
         },
-        onLocalMutation: (cb) => {
-          localMutationListeners.add(cb);
-          return () => localMutationListeners.delete(cb);
+        resetToRoster: showCharacterSelect,
+        onCharacterMutation: (cb) => {
+          characterMutationListeners.add(cb);
+          return () => characterMutationListeners.delete(cb);
+        },
+        onRosterMutation: (cb) => {
+          rosterMutationListeners.add(cb);
+          return () => rosterMutationListeners.delete(cb);
+        },
+        onCharacterSelected: (cb) => {
+          characterSelectListeners.add(cb);
+          return () => characterSelectListeners.delete(cb);
         },
         showToast
       };
@@ -2330,11 +2426,12 @@
     });
   </script>
 
-  <!-- Firebase Google Sign-In Gate, Email Allowlist & Shared Cloud Firestore Sync -->
+  <!-- Firebase Google Sign-In Gate, Email Allowlist & Multi-Character Cloud Firestore Sync -->
   <script type="module">
     const FIREBASE_SDK_VERSION = '13.4.0';
     const GRIMOIRE_COLLECTION = 'grimoire';
-    const GRIMOIRE_DOC_ID = 'william';
+    const ROSTER_COLLECTION = 'roster';
+    const ROSTER_DOC_ID = 'characters';
 
     function waitForGrimoireStore() {
       if (window.GrimoireStore) return Promise.resolve(window.GrimoireStore);
@@ -2344,7 +2441,6 @@
     }
 
     async function resolveFirebaseConfig() {
-      // 1. Explicit override from public/firebase-config.js (useful for local http.server dev)
       if (
         window.FIREBASE_CONFIG &&
         typeof window.FIREBASE_CONFIG === 'object' &&
@@ -2354,7 +2450,6 @@
         return window.FIREBASE_CONFIG;
       }
 
-      // 2. Automatic config served by Firebase Hosting at /__/firebase/init.json
       if (location.protocol === 'http:' || location.protocol === 'https:') {
         try {
           const resp = await fetch('/__/firebase/init.json', { cache: 'no-store' });
@@ -2375,13 +2470,13 @@
     async function initCloudSync() {
       const store = await waitForGrimoireStore();
 
-      // Header controls
-      const localBadge = document.getElementById('cloudLocalBadge');
-      const signInBtn = document.getElementById('cloudSignInBtn');
-      const userPanel = document.getElementById('cloudUserPanel');
-      const statusDot = document.getElementById('cloudStatusDot');
-      const statusText = document.getElementById('cloudStatusText');
-      const signOutBtn = document.getElementById('cloudSignOutBtn');
+      // Sync status UI across BOTH Character Select header and Active Character header
+      const localBadges = [...document.querySelectorAll('.cloud-local-badge')];
+      const signInBtns = [...document.querySelectorAll('.cloud-signin-btn')];
+      const userPanels = [...document.querySelectorAll('.cloud-user-panel')];
+      const statusDots = [...document.querySelectorAll('.cloud-status-dot')];
+      const statusTexts = [...document.querySelectorAll('.cloud-status-text')];
+      const signOutBtns = [...document.querySelectorAll('.cloud-signout-btn')];
 
       // Access gate overlay controls
       const authGateOverlay = document.getElementById('authGateOverlay');
@@ -2409,26 +2504,28 @@
 
       function setSyncStatus(state, label, title) {
         const dotClasses = {
-          synced: 'w-2 h-2 rounded-full bg-emerald-400 shrink-0',
-          viewer: 'w-2 h-2 rounded-full bg-sky-400 shrink-0',
-          syncing: 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0',
-          offline: 'w-2 h-2 rounded-full bg-slate-400 shrink-0',
-          error: 'w-2 h-2 rounded-full bg-rose-400 shrink-0'
+          synced: 'cloud-status-dot w-2 h-2 rounded-full bg-emerald-400 shrink-0',
+          viewer: 'cloud-status-dot w-2 h-2 rounded-full bg-sky-400 shrink-0',
+          syncing: 'cloud-status-dot w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0',
+          offline: 'cloud-status-dot w-2 h-2 rounded-full bg-slate-400 shrink-0',
+          error: 'cloud-status-dot w-2 h-2 rounded-full bg-rose-400 shrink-0'
         };
-        statusDot.className = dotClasses[state] || dotClasses.synced;
-        statusText.textContent = label;
+        const dotClass = dotClasses[state] || dotClasses.synced;
+        statusDots.forEach(dot => { dot.className = dotClass; });
+        statusTexts.forEach(el => { el.textContent = label; });
         if (title) {
-          userPanel.title = title;
+          userPanels.forEach(panel => { panel.title = title; });
         }
       }
 
-      localBadge.addEventListener('click', () => {
-        store.showToast('Local storage mode — deploy to Firebase Hosting to enable Google access & sync');
+      localBadges.forEach(badge => {
+        badge.addEventListener('click', () => {
+          store.showToast('Local storage mode — deploy to Firebase Hosting to enable Google access & sync');
+        });
       });
 
       const firebaseConfig = await resolveFirebaseConfig();
       if (!firebaseConfig) {
-        // Local preview without Firebase configured: unlock directly in Local Only mode
         unlockApp();
         return;
       }
@@ -2456,7 +2553,6 @@
           db = fsMod.getFirestore(app);
         }
 
-        // Complete any mobile redirect sign-in gracefully
         authMod.getRedirectResult(auth).catch((err) => {
           console.error('Redirect sign-in error:', err);
           gateErrorText.textContent = 'Google Sign-In failed: ' + (err.code || err.message);
@@ -2465,13 +2561,33 @@
 
         let currentUser = null;
         let currentRole = null; // 'owner' | 'viewer' | null
-        let unsubscribeDoc = null;
-        let hasBootstrappedDoc = false;
+        let currentDisplayName = 'Synced';
+        let currentEmail = '';
+        let unsubscribeRoster = null;
+        let unsubscribeCharDoc = null;
+        let hasBootstrappedRoster = false;
+        let hasBootstrappedCharDoc = false;
 
-        async function pushStateToCloud() {
+        async function pushRosterToCloud() {
           if (!currentUser || currentRole !== 'owner') return;
-          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, GRIMOIRE_DOC_ID);
-          const { customWhispers: whispers, battleState } = store.getState();
+          const rosterRef = fsMod.doc(db, ROSTER_COLLECTION, ROSTER_DOC_ID);
+          setSyncStatus('syncing', 'Syncing...');
+          try {
+            await fsMod.setDoc(rosterRef, {
+              characters: store.getCustomRoster(),
+              updatedAt: fsMod.serverTimestamp()
+            });
+          } catch (err) {
+            console.error('Roster write error:', err);
+            setSyncStatus('error', 'Sync Error', err.message);
+            store.showToast('Roster sync failed (deploy updated firestore.rules)');
+          }
+        }
+
+        async function pushActiveCharacterToCloud(charObj) {
+          if (!currentUser || currentRole !== 'owner' || !charObj) return;
+          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, charObj.id);
+          const { customWhispers: whispers, battleState } = store.getActiveState();
           setSyncStatus('syncing', 'Syncing...');
           try {
             await fsMod.setDoc(grimoireDocRef, {
@@ -2486,16 +2602,128 @@
           }
         }
 
-        store.onLocalMutation(() => {
-          if (currentUser && currentRole === 'owner' && hasBootstrappedDoc) {
-            pushStateToCloud();
+        function subscribeToActiveCharacter(charObj) {
+          if (unsubscribeCharDoc) {
+            unsubscribeCharDoc();
+            unsubscribeCharDoc = null;
           }
+          hasBootstrappedCharDoc = false;
+
+          if (!currentUser || !currentRole || !charObj) {
+            if (currentUser && currentRole) {
+              if (currentRole === 'owner') {
+                setSyncStatus('synced', currentDisplayName, `Synced as ${currentEmail} (owner)`);
+              } else {
+                setSyncStatus('viewer', 'View Only', `Signed in as ${currentEmail} (read-only viewer)`);
+              }
+            }
+            return;
+          }
+
+          const isOwner = currentRole === 'owner';
+          const keys = store.getCharacterStorageKeys(charObj);
+          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, charObj.id);
+
+          if (isOwner) {
+            setSyncStatus('syncing', 'Syncing...', `Owner: ${currentEmail}`);
+          } else {
+            setSyncStatus('viewer', 'View Only', `Signed in as ${currentEmail} (read-only viewer)`);
+          }
+
+          unsubscribeCharDoc = fsMod.onSnapshot(
+            grimoireDocRef,
+            { includeMetadataChanges: true },
+            async (snap) => {
+              if (!hasBootstrappedCharDoc) {
+                hasBootstrappedCharDoc = true;
+
+                if (!isOwner) {
+                  if (snap.exists()) {
+                    store.applyActiveCloudState(snap.data(), false);
+                  }
+                  setSyncStatus('viewer', 'View Only', `Signed in as ${currentEmail} (read-only viewer)`);
+                  return;
+                }
+
+                const localState = store.getActiveState();
+
+                if (!snap.exists()) {
+                  try { localStorage.setItem(keys.linkedUidKey, currentUser.uid); } catch (_) {}
+                  await pushActiveCharacterToCloud(charObj);
+                  setSyncStatus('synced', currentDisplayName, `Synced as ${currentEmail} (owner)`);
+                  return;
+                }
+
+                const cloudData = snap.data() || {};
+                const previouslyLinkedUid = (() => {
+                  try { return localStorage.getItem(keys.linkedUidKey); } catch (_) { return null; }
+                })();
+
+                const cloudWhispers = Array.isArray(cloudData.customWhispers) ? cloudData.customWhispers : [];
+                if (previouslyLinkedUid !== currentUser.uid && localState.customWhispers.length > 0) {
+                  const cloudIds = new Set(cloudWhispers.map(w => w.id));
+                  const localOnly = localState.customWhispers.filter(w => !cloudIds.has(w.id));
+                  if (localOnly.length > 0) {
+                    const mergedWhispers = [...localOnly, ...cloudWhispers];
+                    store.applyActiveCloudState({
+                      customWhispers: mergedWhispers,
+                      battleState: cloudData.battleState || localState.battleState
+                    }, true);
+                    try { localStorage.setItem(keys.linkedUidKey, currentUser.uid); } catch (_) {}
+                    await pushActiveCharacterToCloud(charObj);
+                    store.showToast(`Merged ${localOnly.length} local entry(s) to cloud`);
+                    return;
+                  }
+                }
+
+                try { localStorage.setItem(keys.linkedUidKey, currentUser.uid); } catch (_) {}
+                store.applyActiveCloudState(cloudData, true);
+                setSyncStatus('synced', currentDisplayName, `Synced as ${currentEmail} (owner)`);
+                return;
+              }
+
+              if (snap.exists()) {
+                store.applyActiveCloudState(snap.data(), isOwner);
+              }
+
+              if (!isOwner) {
+                setSyncStatus('viewer', 'View Only', `Signed in as ${currentEmail} (read-only viewer)`);
+              } else if (snap.metadata.hasPendingWrites) {
+                setSyncStatus('syncing', 'Syncing...', `Syncing changes for ${currentEmail}`);
+              } else if (snap.metadata.fromCache && !navigator.onLine) {
+                setSyncStatus('offline', 'Offline', 'Offline — changes will sync automatically when reconnected');
+              } else {
+                setSyncStatus('synced', currentDisplayName, `Synced as ${currentEmail} (owner)`);
+              }
+            },
+            (err) => {
+              console.error('Firestore character listener error:', err);
+              setSyncStatus('error', 'Sync Error', err.message);
+              store.showToast('Cloud sync error: ' + (err.code || err.message));
+            }
+          );
+        }
+
+        store.onCharacterMutation((charObj) => {
+          if (currentUser && currentRole === 'owner' && hasBootstrappedCharDoc) {
+            pushActiveCharacterToCloud(charObj);
+          }
+        });
+
+        store.onRosterMutation(() => {
+          if (currentUser && currentRole === 'owner' && hasBootstrappedRoster) {
+            pushRosterToCloud();
+          }
+        });
+
+        store.onCharacterSelected((charObj) => {
+          subscribeToActiveCharacter(charObj);
         });
 
         async function triggerGoogleSignIn() {
           gateErrorText.classList.add('hidden');
           gateSignInBtn.disabled = true;
-          signInBtn.disabled = true;
+          signInBtns.forEach(b => { b.disabled = true; });
           try {
             await authMod.signInWithPopup(auth, provider);
           } catch (err) {
@@ -2515,46 +2743,45 @@
             store.showToast(msg);
           } finally {
             gateSignInBtn.disabled = false;
-            signInBtn.disabled = false;
+            signInBtns.forEach(b => { b.disabled = false; });
           }
         }
 
         async function triggerSignOut() {
           try {
             await authMod.signOut(auth);
+            store.resetToRoster();
             store.showToast('Signed out');
           } catch (err) {
             console.error('Sign-Out error:', err);
           }
         }
 
-        signInBtn.addEventListener('click', triggerGoogleSignIn);
+        signInBtns.forEach(b => b.addEventListener('click', triggerGoogleSignIn));
         gateSignInBtn.addEventListener('click', triggerGoogleSignIn);
-        signOutBtn.addEventListener('click', triggerSignOut);
+        signOutBtns.forEach(b => b.addEventListener('click', triggerSignOut));
         gateSignOutBtn.addEventListener('click', triggerSignOut);
 
-        // Hide Local Only badge now that Firebase Auth Gate is active
-        localBadge.classList.add('hidden');
+        localBadges.forEach(b => b.classList.add('hidden'));
 
         authMod.onAuthStateChanged(auth, async (user) => {
-          if (unsubscribeDoc) {
-            unsubscribeDoc();
-            unsubscribeDoc = null;
-          }
+          if (unsubscribeRoster) { unsubscribeRoster(); unsubscribeRoster = null; }
+          if (unsubscribeCharDoc) { unsubscribeCharDoc(); unsubscribeCharDoc = null; }
 
           currentUser = user;
           currentRole = null;
-          hasBootstrappedDoc = false;
+          hasBootstrappedRoster = false;
+          hasBootstrappedCharDoc = false;
 
           if (!user) {
-            userPanel.classList.add('hidden');
-            signInBtn.classList.remove('hidden');
+            userPanels.forEach(p => p.classList.add('hidden'));
+            signInBtns.forEach(b => b.classList.remove('hidden'));
             store.setReadOnlyMode(false);
+            store.resetToRoster();
             showGateState('signin');
             return;
           }
 
-          // Verify allowlist membership in Firestore: allowedUsers/{lowercase-email}
           showGateState('loading');
           const email = (user.email || '').trim().toLowerCase();
           if (!email) {
@@ -2578,108 +2805,50 @@
             return;
           }
 
-          // Authorized! Unlock grimoire in owner or read-only viewer mode
+          // Authorized! Land on Character Selection Screen in owner or viewer mode
           currentRole = role;
+          currentEmail = email;
+          currentDisplayName = (user.displayName || email).split(' ')[0];
           const isOwner = role === 'owner';
+
           store.setReadOnlyMode(!isOwner);
+          store.resetToRoster();
           unlockApp();
 
-          signInBtn.classList.add('hidden');
-          userPanel.classList.remove('hidden');
-          const displayName = (user.displayName || email).split(' ')[0];
+          signInBtns.forEach(b => b.classList.add('hidden'));
+          userPanels.forEach(p => p.classList.remove('hidden'));
 
           if (isOwner) {
-            setSyncStatus('syncing', 'Syncing...', `Owner: ${email}`);
+            setSyncStatus('synced', currentDisplayName, `Synced as ${email} (owner)`);
           } else {
             setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
           }
 
-          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, GRIMOIRE_DOC_ID);
-          unsubscribeDoc = fsMod.onSnapshot(
-            grimoireDocRef,
+          // Subscribe to custom character roster in Firestore
+          const rosterRef = fsMod.doc(db, ROSTER_COLLECTION, ROSTER_DOC_ID);
+          unsubscribeRoster = fsMod.onSnapshot(
+            rosterRef,
             { includeMetadataChanges: true },
-            async (snap) => {
-              if (!hasBootstrappedDoc) {
-                hasBootstrappedDoc = true;
-
-                if (!isOwner) {
-                  // Read-only viewer: display live cloud state without writing to Firestore or localStorage
-                  if (snap.exists()) {
-                    store.applyCloudState(snap.data(), false);
-                  }
-                  setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
-                  return;
-                }
-
-                const localState = store.getState();
-
-                if (!snap.exists()) {
-                  // Brand-new shared grimoire doc: seed with owner's existing local whispers & Battle Plan
-                  try {
-                    localStorage.setItem(store.linkedUidKey, user.uid);
-                  } catch (_) {}
-                  await pushStateToCloud();
-                  setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
-                  store.showToast('Grimoire synced to cloud');
-                  return;
-                }
-
-                const cloudData = snap.data() || {};
-                const previouslyLinkedUid = (() => {
-                  try {
-                    return localStorage.getItem(store.linkedUidKey);
-                  } catch (_) {
-                    return null;
-                  }
-                })();
-
-                // One-time merge of unlinked local custom whispers for owner on first sign-in
-                const cloudWhispers = Array.isArray(cloudData.customWhispers) ? cloudData.customWhispers : [];
-                if (previouslyLinkedUid !== user.uid && localState.customWhispers.length > 0) {
-                  const cloudIds = new Set(cloudWhispers.map(w => w.id));
-                  const localOnly = localState.customWhispers.filter(w => !cloudIds.has(w.id));
-                  if (localOnly.length > 0) {
-                    const mergedWhispers = [...localOnly, ...cloudWhispers];
-                    store.applyCloudState({
-                      customWhispers: mergedWhispers,
-                      battleState: cloudData.battleState || localState.battleState
-                    }, true);
-                    try {
-                      localStorage.setItem(store.linkedUidKey, user.uid);
-                    } catch (_) {}
-                    await pushStateToCloud();
-                    store.showToast(`Merged ${localOnly.length} local whisper(s) to cloud`);
-                    return;
-                  }
-                }
-
-                try {
-                  localStorage.setItem(store.linkedUidKey, user.uid);
-                } catch (_) {}
-                store.applyCloudState(cloudData, true);
-                setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
-                return;
-              }
-
-              // Subsequent real-time updates
+            (snap) => {
+              hasBootstrappedRoster = true;
               if (snap.exists()) {
-                store.applyCloudState(snap.data(), isOwner);
+                const data = snap.data() || {};
+                if (Array.isArray(data.characters)) {
+                  store.applyCloudRoster(data.characters, isOwner);
+                }
               }
-
-              if (!isOwner) {
-                setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
-              } else if (snap.metadata.hasPendingWrites) {
-                setSyncStatus('syncing', 'Syncing...', `Syncing changes for ${email}`);
-              } else if (snap.metadata.fromCache && !navigator.onLine) {
-                setSyncStatus('offline', 'Offline', 'Offline — changes will sync automatically when reconnected');
-              } else {
-                setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
+              if (isOwner && !store.getActiveCharacter()) {
+                if (snap.metadata.hasPendingWrites) {
+                  setSyncStatus('syncing', 'Syncing...', `Syncing roster for ${email}`);
+                } else {
+                  setSyncStatus('synced', currentDisplayName, `Synced as ${email} (owner)`);
+                }
               }
             },
             (err) => {
-              console.error('Firestore listener error:', err);
-              setSyncStatus('error', 'Sync Error', err.message);
-              store.showToast('Cloud sync error: ' + (err.code || err.message));
+              // If user hasn't deployed the updated firestore.rules yet, keep roster working gracefully
+              console.warn('Roster sync listener note:', err.code || err.message);
+              hasBootstrappedRoster = true;
             }
           );
         });

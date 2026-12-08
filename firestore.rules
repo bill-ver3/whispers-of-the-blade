@@ -31,7 +31,21 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
-    // Shared grimoire state for William the Younger:
+    // Custom character roster added via the Character Selection screen:
+    //   - Owners and viewers can read the roster.
+    //   - Only owners can add/remove custom characters.
+    match /roster/{docId} {
+      allow read: if isAllowedUser();
+
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['characters', 'updatedAt'])
+        && request.resource.data.characters is list
+        && request.resource.data.characters.size() <= 50;
+
+      allow delete: if isOwner();
+    }
+
+    // Per-character grimoire state (e.g., grimoire/william, grimoire/<character-id>):
     //   - Owners and viewers can read live custom whispers & Battle Plan state.
     //   - Only owners can create, update, or delete state.
     match /grimoire/{docId} {

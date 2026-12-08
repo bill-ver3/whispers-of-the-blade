@@ -1,18 +1,19 @@
-# Whispers of the Blade — William the Younger (Warlock 5)
+# Grimoire Companion — Multi-Character D&D Session Vault
 
-Interactive D&D 2024 (5e) session companion, dual-voice quote board, *"How'd You Do It?"* fatality reference, and tactical Battle Plan for **William the Younger** (High Elf, Level 5 Hexblade Warlock of House Wolfsbane in *Drakkenheim*).
+Interactive D&D 2024 (5e) multi-character companion featuring a **Character Selection Roster**, per-character roleplay quote boards, *"How'd You Do It?"* fatality references, and a dockable side-by-side **Tactical Battle Plan**.
+
+Currently includes **William the Younger** (*Whispers of the Blade* — High Elf, Level 5 Hexblade Warlock of House Wolfsbane in *Drakkenheim*), with full support for adding additional characters in-app or as dedicated files under `public/characters/`.
 
 ## Features
 
-- **79 Default Whispers & Fatalities** across 13 categories (Court & Social, Bloodlust, Protective, Spells & Cantrips, Hexblade & Features, Feats & Elven Traits, Fatalities, Drakkenheim Factions, Cal, Kvothe, Hank the Pandy, Party Observations)
-- **Live Search & Filtering** with category counts and quick-jump buttons from the Battle Plan
-- **Tactical Battle Plan Drawer** (`B` shortcut / `Esc` to close) with interactive session resource pips (Pact Slots, Hexblade's Curse, Magical Cunning, Free Misty Step, Free Bless, Armor of Agathys Temp HP), Short/Long Rest buttons, pre-combat setup checklist, and turn-by-turn combat flow
-- **Custom Whispers** with add/delete support
-- **Cross-Device Cloud Sync** via **Google Sign-In + Cloud Firestore** (real-time sync + offline persistence), with automatic fallback to `localStorage` when running locally
+- **Character Selection Screen:** Lands on a campaign roster after sign-in, with one-click switching (`← Characters`) and an owner-only **New Character** modal to forge additional characters anytime.
+- **Data-Driven Character Modules:** William's full profile, 79 whispers/fatalities, 13 categories, and Battle Plan live cleanly in `public/characters/william.js`.
+- **Simultaneous Side-by-Side Battle Plan:** Docks smoothly alongside the quote grid on desktop (`lg+`) so you can track slots/checklists and browse or quick-jump quotes simultaneously (`B` shortcut / `Esc` to close).
+- **Private Google Sign-In Gate & Cloud Sync:** Managed via Firestore `allowedUsers/{email}` (`owner` read/write or `viewer` read-only) with live multi-character sync across devices and automatic `localStorage` fallback locally.
 
 ## Hosting on GCP / Firebase Free Tier
 
-See [DEPLOY.md](./DEPLOY.md) for the 3-minute setup guide using Firebase Hosting + Google Auth + Firestore on the free **Spark Plan**.
+See [DEPLOY.md](./DEPLOY.md) for setup, allowlist management (`allowedUsers`), and `firebase deploy`.
 
 ## Local Preview
 
