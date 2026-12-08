@@ -6,10 +6,10 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
   builtIn: true,
   name: 'Henry Grimtidings',
   speciesLine: 'Henry Grimtidings (Variant Human • Age 8)',
-  grimoireTitle: 'OMENS & CRAYONS',
+  grimoireTitle: 'OMENS & MISCHIEF',
   classBadge: 'Wizard 4 • Divination',
   campaignBadge: 'The Ebonveil Coast',
-  summary: 'Bubbly 8-year-old Divination Wizard with an owl named Hedwig. Casually slips into unremembered trances to prophesy strangers\' deaths, then blasts monsters with devastating spells.',
+  summary: 'Cheeky, mischievous 8-year-old Divination Wizard with a cynical streak and an owl named Hedwig. Slips into unremembered trances to prophesy strangers\' deaths, then grins while slinging devastating spells.',
   accent: 'sapphire',
   voices: {
     primary: 'Henry',
@@ -20,7 +20,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
     addButtonLabel: 'Add Quote',
     modalTitle: 'Write in Henry\'s Spellbook',
     emptyTitle: 'Nothing in the Margin',
-    emptyMessage: 'Hedwig tilted her head—nothing matches that search. Try clearing your filters.'
+    emptyMessage: 'Hedwig ruffled her feathers—nothing matches that search. Try clearing your filters.'
   },
   storageKeys: {
     customWhispers: 'grimoire_custom_henry_v1',
@@ -54,7 +54,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
   },
   categories: [
     { id: 'all', label: 'All Entries' },
-    { id: 'bubbly', label: 'Bubbly 8-Year-Old' },
+    { id: 'bubbly', label: 'Mischief & Sass' },
     { id: 'prophecies', label: 'Death Prophecies (Trance)' },
     { id: 'wisdom', label: 'Wisdom Beyond His Years' },
     { id: 'spells', label: 'Spells & Cantrips' },
@@ -63,42 +63,42 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
     { id: 'campaign', label: 'Party & Road Notes' }
   ],
   defaultWhispers: [
-    // Bubbly 8-Year-Old
+    // Mischief & Sass
     {
       id: 'henry-bubbly-1',
       category: 'bubbly',
       tag: 'Greetings & Introductions',
-      blade: 'Hi! I\'m Henry! I\'m eight and a half—well, eight and a quarter—and this is Hedwig! She\'s an owl, not a chicken, please don\'t call her a chicken because she bites.'
+      blade: 'I\'m Henry! Eight years old, smarter than most of the guards here, and this is Hedwig. Don\'t poke her unless you\'ve got spare fingers.'
     },
     {
       id: 'henry-bubbly-2',
       category: 'bubbly',
-      tag: 'Field Trip Energy',
-      blade: 'Ooh, a creepy dungeon! Do you think there are glowing mushrooms? Or skeletons? If we find a skeleton, can I keep one of its finger bones for my pocket?'
+      tag: 'Dungeon Chaos',
+      blade: 'Ooh, a cursed ruin! Everybody act surprised when the shady guy who hired us turns out to be lying—I\'ve got five silver riding on a trapdoor.'
     },
     {
       id: 'henry-bubbly-3',
       category: 'bubbly',
-      tag: 'Snacks & Priorities',
-      blade: 'We\'ve been walking for like a hundred hours! If we beat the bad guys really, really fast, can we stop for honey cakes? Two honey cakes?'
+      tag: 'Ball Bearings & Pranks',
+      blade: 'I\'ve got five hundred ball bearings in my pack and zero respect for pompous nobles. Just tell me which staircase he\'s walking down.'
     },
     {
       id: 'henry-bubbly-4',
       category: 'bubbly',
-      tag: 'Pocket Inventory',
-      blade: 'Look what I have in my backpack! Five hundred ball bearings, a little bag of sand, a shiny rock, and four healing potions! I\'m basically prepared for anything!'
+      tag: 'Grown-Up Logic',
+      blade: 'Funny how grown-ups call it "reckless" when I light something on fire, and "a bold tactical maneuver" when they do it badly.'
     },
     {
       id: 'henry-bubbly-5',
       category: 'bubbly',
-      tag: 'Excited Before Battle',
-      blade: 'Oh! Oh! They drew swords! That means we\'re allowed to do the big sparkly spells, right? Nobody tell my tutor I\'m not standing behind a desk!'
+      tag: 'Grinning Before Battle',
+      blade: 'Oh good, diplomacy failed! That\'s my favorite part—now nobody gets to complain when I start melting things.'
     },
     {
       id: 'henry-bubbly-6',
       category: 'bubbly',
-      tag: 'Innocent Question',
-      blade: 'Mister, why is your sword so dirty? If you don\'t wipe the monster goo off it gets rusty—here, hold still, I can fix it with magic!'
+      tag: 'Innocent Face, Wicked Intent',
+      blade: 'Relax, I\'m just a harmless little kid! Nobody ever suspects the eight-year-old until their eyebrows are gone.'
     },
 
     // Death Prophecies (Trance -> Zero-Memory Snap-Back)
@@ -109,7 +109,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'Seven winters from tonight, the cellar beam above your left shoulder will snap in the frost. You will drown in spilled ale before the bells finish ringing.',
-      william: '...Whoa, did I blink? Hey mister, do you have warm milk? With cinnamon if you\'re not out!'
+      william: '...Whoa, lost my train of thought. Anyway, you watered this cider down, didn\'t you? I can tell.'
     },
     {
       id: 'henry-proph-2',
@@ -118,7 +118,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'You polish your breastplate every morning, yet it is a rusted horseshoe nail in the autumn mud that will take your leg—and the fever will take the rest by dawn.',
-      william: 'Ooh, shiny armor! Are you a real knight? Why are you looking at me like I stepped on your boots?'
+      william: 'What are you glaring at? If you\'re gonna charge us a gate tax, at least look less constipated about it.'
     },
     {
       id: 'henry-proph-3',
@@ -127,7 +127,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'Do not buy the blue ribbon in the next port, goodwife. A red dog will startle your mule on the cliff road, and the sea will keep your bones.',
-      william: 'Wait—why is that lady crying? Did I drop my sandbag? Sorry, ma\'am! Have a nice day!'
+      william: 'Wait—why\'d she drop her basket and sprint off? Sweet, free apples! Finders keepers!'
     },
     {
       id: 'henry-proph-4',
@@ -136,7 +136,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'Your breath ends in fourteen heartbeats. The last thing you hear will be an owl\'s wings and the hiss of burning iron.',
-      william: 'Hey! Don\'t point that knife at me, that\'s super rude! Watch this!'
+      william: 'Hey, quit waving that rusty knife around like it\'s impressive. Let\'s see how fast you run on fire!'
     },
     {
       id: 'henry-proph-5',
@@ -145,7 +145,7 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'The fog on the third Tuesday of harvest smells like copper. Do not answer the lantern on the pier; what holds it has no face.',
-      william: 'Look, Hedwig, a crab! A real pinch-y crab! Wait, why did that sailor just run away?'
+      william: 'Huh? Why\'s that sailor crossing himself? Did Hedwig poop on his hat again? Nice shot, girl!'
     },
     {
       id: 'henry-proph-6',
@@ -154,14 +154,14 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Glassy-Eyed)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'Chew your roast venison carefully on your fortieth name day. A splinter of rib is already waiting for your throat.',
-      william: 'Mmm, something smells delicious! Are we eating soon? My tummy is making frog noises.'
+      william: 'Sheesh, tough crowd in this town. Everybody stares at you like you\'re haunted.'
     },
     {
       id: 'henry-proph-7',
       category: 'prophecies',
       tag: 'Questioned About a Prophecy',
-      primaryLabel: 'Henry (Completely Confused)',
-      blade: 'I said WHAT?! No I didn\'t! That\'s gross, why would I say someone\'s going to get eaten by badgers? You guys are always teasing me because I\'m little!'
+      primaryLabel: 'Henry (Completely Oblivious)',
+      blade: 'I said WHAT?! Oh please, stop making stuff up. If I was gonna curse somebody, I\'d definitely remember it—and I\'d charge them ten gold to undo it!'
     },
 
     // Wisdom Beyond His Years
@@ -169,31 +169,31 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       id: 'henry-wis-1',
       category: 'wisdom',
       tag: 'On Fear & Courage',
-      blade: 'Grown-ups think being brave means not shaking. That\'s silly. My knees shake all the time—you just have to keep pointing your wand while they wobble.'
+      blade: 'Grown-ups pretend bravery means never being scared. That\'s garbage—half the heroes in history were terrified, they just hated losing more.'
     },
     {
       id: 'henry-wis-2',
       category: 'wisdom',
       tag: 'On Fate & Choice',
-      blade: 'The stars only draw the road in chalk, you know. Rain washes chalk away—and people are much louder than rain when they really decide to be.'
+      blade: 'Everyone blames destiny when things go sideways. Destiny only hands you the dice—you\'re the idiot who kept betting on a bad hand.'
     },
     {
       id: 'henry-wis-3',
       category: 'wisdom',
-      tag: 'On Grief & Loss',
-      blade: 'Nothing that was loved ever really leaves the room. It just sits quieter in the corners, like dust in sunlight.'
+      tag: 'On Lies & Secrets',
+      blade: 'People always hide the dirtiest lies behind the politest voices. You don\'t need divination to spot a crook—just watch who smiles too fast.'
     },
     {
       id: 'henry-wis-4',
       category: 'wisdom',
-      tag: 'On Lies & Secrets',
-      blade: 'People always hide the heaviest truths behind the loudest smiles. You don\'t even need divination to see it—you just have to watch their hands.'
+      tag: 'On Grief & Moving On',
+      blade: 'Nothing you lose ever really leaves the room. It just sits in the corner until you learn how to live around the extra chair.'
     },
     {
       id: 'henry-wis-5',
       category: 'wisdom',
-      tag: 'On Power & Mercy',
-      blade: 'Burning something down takes one spark and half a breath. Putting it back together takes a whole lifetime. Let\'s make sure we only burn the things that truly deserve it.'
+      tag: 'On Power & Consequences',
+      blade: 'Burning a bridge takes one spark and half a grin. Rebuilding it takes years—so make sure the people on the other side actually earned the match.'
     },
 
     // Spells & Cantrips
@@ -201,25 +201,25 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       id: 'henry-spell-1',
       category: 'spells',
       tag: 'Fire Bolt (Cantrip • +5 Hit, 1d10 Fire)',
-      blade: 'Pew! Pew! Catch the spicy star, bad guy!'
+      blade: 'Catch! Oh, don\'t look so dramatic—it\'s only a *little* bit of fire.'
     },
     {
       id: 'henry-spell-2',
       category: 'spells',
       tag: 'Magic Missile (1st-Level • 3 × 1d4+1 Auto-Hit)',
-      blade: 'Aha! You can\'t dodge these ones! One, two, three—boop, boop, boop!'
+      blade: 'Nice armor, genius! Too bad these don\'t care. One, two, three—right in the teeth!'
     },
     {
       id: 'henry-spell-3',
       category: 'spells',
       tag: 'Tasha\'s Caustic Brew (1st-Level • DC 13 DEX, 2d4 Acid Line)',
-      blade: 'Ewww, I made fizzing green soup! Everybody in a straight line gets a bath—don\'t get it on your shoes, it melts the buckles!'
+      blade: 'Ooh, line up nice and neat! Hold still, I wanna see if your boots melt before your belt does!'
     },
     {
       id: 'henry-spell-4',
       category: 'spells',
       tag: 'Tasha\'s Hideous Laughter (1st-Level • DC 13 WIS, Prone)',
-      blade: 'Knock knock! Oh, you don\'t even have to answer—I already cast the tickle-brain spell! Heehee, look at him rolling around!'
+      blade: 'Oh come on, lighten up! Here—have a giggle fit in the dirt while my friends sharpen their blades!'
     },
     {
       id: 'henry-spell-5',
@@ -228,19 +228,19 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Brief Flash)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'I see the silver thread behind your eyes—and I am driving a needle straight through it. Run wherever you like; I will know every step.',
-      william: 'Whoa, my nose tingled! Anyway, he\'s glowing in my head now so he can\'t play hide-and-seek!'
+      william: 'Ha! Good luck hiding now, pal—your head\'s ringing like a dinner bell in mine!'
     },
     {
       id: 'henry-spell-6',
       category: 'spells',
       tag: 'Shield (1st-Level Reaction • +5 AC -> AC 20)',
-      blade: 'Nuh-uh! Force field! You can\'t tag me, I\'m on base!'
+      blade: 'Nope! Missed me! Try swinging at someone your own size—oh wait, you\'d probably miss them too.'
     },
     {
       id: 'henry-spell-7',
       category: 'spells',
       tag: 'Mage Armor (1st-Level • 8 Hr, AC 15)',
-      blade: 'Invisible wizard coat—zip! Feels kinda tingly, like putting on socks fresh out of the sun.'
+      blade: 'Magic coat on. If someone\'s dumb enough to swing at an eight-year-old, they can bounce right off.'
     },
     {
       id: 'henry-spell-8',
@@ -249,25 +249,25 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       primaryLabel: 'The Trance (Divination)',
       secondaryLabel: 'Henry (Snaps Back)',
       blade: 'Two paths lie in the next half-hour: one smells of warm bread, the other of cold iron and red snow. Choose carefully.',
-      william: 'Okay, my sticks fell in a smiley face—Wait, no, that\'s a frowny face. Definitely a frowny face!'
+      william: 'Welp, the bones say "bad idea." Which obviously means we\'re still gonna do it, right?'
     },
     {
       id: 'henry-spell-9',
       category: 'spells',
       tag: 'Detect Magic (1st-Level Ritual • 30 ft.)',
-      blade: 'Ooh, wizard goggles on! Everything sparkly glows like fireflies—hey, why is that chest glowing purple? Is it good purple or bite-y purple?'
+      blade: 'Ooh, somebody\'s hiding shiny toys! Let\'s see what\'s cursed, what\'s trapped, and what\'s worth stealing.'
     },
     {
       id: 'henry-spell-10',
       category: 'spells',
       tag: 'Light / Mage Hand / Prestidigitation (Utility Cantrips)',
-      blade: 'Watch! Floating hand grabs the cookie jar, wand turns into a night-light, and presto—mud off my cloak! Being a wizard is the BEST!'
+      blade: 'Invisible hand unties his bootlaces, glowing wand blinds him, and presto—I smell like lavender so nobody blames me. Classic.'
     },
     {
       id: 'henry-spell-11',
       category: 'spells',
       tag: 'Find Familiar (1st-Level Ritual • Summon Hedwig)',
-      blade: 'Come on back, Hedwig! I brought extra little dried mice—who\'s the smartest, fluffiest scout in the whole world? You are!'
+      blade: 'Back on duty, Hedwig! Keep an eye out for ambushes, shiny coins, and anyone who looks fun to annoy.'
     },
 
     // Portent, Lucky & Hedwig
@@ -276,42 +276,42 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       category: 'features',
       tag: 'Portent — Low Die (Force Enemy Failure)',
       primaryLabel: 'The Trance (Foresight)',
-      secondaryLabel: 'Henry (Cheerful)',
+      secondaryLabel: 'Henry (Smug Grin)',
       blade: 'No. Your footing already slipped three seconds ago. You simply hadn\'t fallen yet.',
-      william: 'Ooh, oops! Looks like you tripped! Watch that pebble!'
+      william: 'Haha, nice try! Saw that flop coming ten minutes ago!'
     },
     {
       id: 'henry-feat-2',
       category: 'features',
       tag: 'Portent — High Die (Guarantee Success / Hit)',
       primaryLabel: 'The Trance (Foresight)',
-      secondaryLabel: 'Henry (Cheerful)',
+      secondaryLabel: 'Henry (Smug Grin)',
       blade: 'Strike now. The gap in his guard opens on the next breath.',
-      william: 'Yay!! I knew you were gonna hit that! High five!'
+      william: 'Boom! You\'re welcome! Don\'t forget who lined that shot up for you!'
     },
     {
       id: 'henry-feat-3',
       category: 'features',
       tag: 'Lucky Feat (3/LR Reroll)',
-      blade: 'Whoa, close one! Good thing I bent down to tie my shoelace right then!'
+      blade: 'Whoa—yeah, no, let\'s pretend that didn\'t happen. Told you the universe likes me better!'
     },
     {
       id: 'henry-feat-4',
       category: 'features',
       tag: 'Arcane Recovery (Short Rest • Recover 2 Slot Levels)',
-      blade: 'Give me a snack break and a peek at my spellbook—I almost forgot the wiggly part of the spell, but now I remember!'
+      blade: 'Give me a breather with my spellbook and I\'ll have more fireworks loaded before the grown-ups finish bandaging their scrapes.'
     },
     {
       id: 'henry-feat-5',
       category: 'features',
       tag: 'Hedwig the Owl (Flyby + Help Action)',
-      blade: 'Go get \'em, Hedwig! Flap right in his face so he can\'t see! No biting his nose—okay, maybe a *tiny* nibble!'
+      blade: 'Hedwig, go ruin his haircut! Dive right at his eyes so he can\'t see what\'s coming!'
     },
     {
       id: 'henry-feat-6',
       category: 'features',
       tag: 'Divination Savant',
-      blade: 'Everyone says divination ink is super hard to copy, but the letters practically wiggle onto the page by themselves when I read them!'
+      blade: 'Other wizards spend weeks squinting at divination scrolls. Honestly, it\'s not even hard—they just overthink it.'
     },
 
     // How'd You Do It? (Fatalities)
@@ -319,57 +319,57 @@ window.GRIMOIRE_BUILTIN_CHARACTERS.push({
       id: 'henry-fat-1',
       category: 'fatalities',
       tag: 'Fire Bolt (Sparkly Overkill)',
-      blade: 'Henry hops on his tiptoes, thrusts his wand forward with a triumphant "Pew!", and launches a blinding comet of white-hot fire straight through the enemy\'s chest—blasting a smoldering crater through their armor and sending them skidding backward in a shower of embers while Henry cheers.'
+      blade: 'Henry flashes a wicked grin, snaps his wand forward, and launches a searing bolt of white-hot fire straight through the enemy\'s chest—blasting a smoking crater through their armor and skidding them backward in a shower of sparks while Henry blows smoke off the wand tip.'
     },
     {
       id: 'henry-fat-2',
       category: 'fatalities',
       tag: 'Magic Missile (Three-Tap Finisher)',
-      blade: 'Three glowing darts of starlight curve playfully around obstacles like fireflies—the first shatters the target\'s kneecap, the second snaps their jaw back, and the third punches straight through their forehead with a crisp *pop*, dropping them dead while Henry counts "One, two, three!" on his fingers.'
+      blade: 'Three razor-bright darts of arcane force whip effortlessly around cover—the first buckles the target\'s knee, the second snaps their head back, and the third punches cleanly through their brow with a sharp *crack*, dropping them dead while Henry smugly counts "One, two, three—done."'
     },
     {
       id: 'henry-fat-3',
       category: 'fatalities',
       tag: 'Tasha\'s Caustic Brew (Melting Acid Line)',
-      blade: 'A thirty-foot ribbon of neon-green hissing acid erupts from Henry\'s wand, drenching the target head-to-toe. Armor buckles and sizzles away into smoking puddles as the caustic foam eats straight through leather and bone, collapsing them into a steaming heap while Henry wrinkles his nose and mutters "Ewww!"'
+      blade: 'A thirty-foot jet of sizzling neon-green acid erupts from Henry\'s wand, soaking the target from collarbone to boots. Steel buckles and hisses into smoking slag as the caustic foam eats straight through leather and bone, collapsing them into a steaming heap while Henry smirks and mutters, "Told you it\'d melt the buckles."'
     },
     {
       id: 'henry-fat-4',
       category: 'fatalities',
       tag: 'Mind Spike (Psychic Rupture)',
-      blade: 'Henry\'s pupils flare solid pale silver for a split second. An invisible spear of cold psychic resonance impales the target\'s mind from a hundred feet away—their eyes go wide in silent terror, blood beads from their temples, and they crumple boneless to the stones as Henry blinks and asks if anyone saw where the bad guy went.'
+      blade: 'Henry\'s eyes flash solid pale silver for a heartbeat. An invisible spear of cold psychic resonance impales the target\'s skull from a hundred feet away—their eyes go wide in silent terror, blood beads at their temples, and they crumple boneless to the stones while Henry blinks, shrugs, and asks who\'s looting the pockets.'
     },
     {
       id: 'henry-fat-5',
       category: 'fatalities',
       tag: 'Tasha\'s Hideous Laughter (Tragic Comedy Assist)',
-      blade: 'Helplessly shrieking with uncontrollable laughter on the floor, the enemy rolls straight into the lethal finishing blow—still wheezing out one last manic giggle as the light leaves their eyes, while Henry claps his hands delighted that they liked his joke.'
+      blade: 'Helplessly howling with uncontrollable laughter on the ground, the enemy rolls straight into the lethal finishing blow—wheezing out one last manic cackle as the light leaves their eyes, while Henry grins and remarks that at least they died in a good mood.'
     },
     {
       id: 'henry-fat-6',
       category: 'fatalities',
       tag: 'Portent-Sealed Fate',
-      blade: 'With eerie calm, eight-year-old Henry whispers a single quiet number. The enemy\'s desperate parry catches on nothing, their balance betrays them at the exact heartbeat Henry foresaw, and the killing blow lands with surgical inevitability—just as the stars already wrote it.'
+      blade: 'With unnerving calm, eight-year-old Henry calls out a single quiet number. The enemy\'s desperate parry catches empty air, their footing betrays them at the exact heartbeat Henry foresaw, and the killing strike lands with surgical inevitability—just as the stars already wrote it.'
     },
     {
       id: 'henry-fat-7',
       category: 'fatalities',
-      tag: 'Quarterstaff (Desperate Kid Bonk)',
-      blade: 'Clutching his oversized wooden quarterstaff with both tiny hands, Henry swings with all his might straight into the staggered enemy\'s shin—cracking bone, flipping them head-over-heels onto the cobblestones with a resounding *THWACK* that knocks them out cold for good.'
+      tag: 'Quarterstaff (Cheeky Knee-Capper)',
+      blade: 'Swinging his oversized wooden quarterstaff like a battering ram, Henry cracks the staggered enemy square across the shin, sweeps their feet out from under them, and finishes them with a ruthless downward *THWACK* straight to the temple.'
     },
 
     // Party & Road Notes (Ready for custom campaign expansion!)
     {
       id: 'henry-camp-1',
       category: 'campaign',
-      tag: 'Traveling With Grown-Ups',
-      blade: 'I know I\'m the youngest, so I\'ll stay in the back like you asked—mostly! Unless Hedwig sees something cool, then I have to go look!'
+      tag: 'Babysitting the Grown-Ups',
+      blade: 'Sure, I\'ll "stay safe in the back"—someone\'s gotta watch you guys walk straight into obvious ambushes and bail you out.'
     },
     {
       id: 'henry-camp-2',
       category: 'campaign',
       tag: 'Making Camp',
-      blade: 'I can take first watch! Well, maybe first half of first watch. Hedwig will poke my ear if I fall asleep, I promise!'
+      blade: 'Relax, Hedwig and I have first watch. Though if you snore loud enough to attract wolves, I\'m charging extra for the Fire Bolts.'
     }
   ],
   battlePlan: {
