@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Whispers of the Blade — William the Younger (Warlock 5)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,6 +90,80 @@
   <script src="./firebase-config.js"></script>
 </head>
 <body class="font-sans antialiased selection:bg-crimson selection:text-parchment">
+
+  <!-- Access Gate Overlay (Active when hosted with Firebase Auth + Firestore allowlist) -->
+  <div
+    id="authGateOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Grimoire Access Gate"
+    class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-obsidian/98 backdrop-blur-md"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-abyss border border-parchment/30 shadow-2xl p-7 text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-crimson/40 to-violet-900/40 border border-parchment/35 text-parchment rune-glow mx-auto">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 3.5L20.5 9.5L9 21H3V15L14.5 3.5Z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6L18 12" />
+        </svg>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-parchment">
+          WHISPERS OF THE BLADE
+        </h2>
+        <p class="text-xs uppercase tracking-widest text-slate-400 mt-1">
+          Private Grimoire • House Wolfsbane
+        </p>
+      </div>
+
+      <!-- Loading / Checking State -->
+      <div id="gateLoadingState" class="py-3 space-y-2">
+        <div class="w-6 h-6 border-2 border-parchment/30 border-t-parchment rounded-full animate-spin mx-auto"></div>
+        <p class="text-xs text-slate-400">Checking arcane wards...</p>
+      </div>
+
+      <!-- Sign-In Required State -->
+      <div id="gateSignInState" class="hidden space-y-4">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          This grimoire is restricted to invited Google accounts. Sign in to verify access.
+        </p>
+        <button
+          id="gateSignInBtn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold bg-cardbg hover:bg-cardhover text-parchment border border-parchment/40 hover:border-parchment shadow-lg transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          </svg>
+          <span>Sign in with Google</span>
+        </button>
+        <p id="gateErrorText" class="hidden text-xs text-rose-300"></p>
+      </div>
+
+      <!-- Access Denied State -->
+      <div id="gateDeniedState" class="hidden space-y-4">
+        <div class="rounded-xl bg-crimson/20 border border-crimsonbright/40 p-3.5 text-left space-y-1.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-300">Access Restricted</p>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Signed in as <strong id="gateDeniedEmail" class="text-parchment break-all"></strong>, which is not on the grimoire allowlist.
+          </p>
+          <p class="text-[11px] text-slate-400">
+            Ask the owner to add your lowercase email under <code class="text-slate-300">Firestore → allowedUsers</code>.
+          </p>
+        </div>
+        <button
+          id="gateSignOutBtn"
+          type="button"
+          class="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 transition cursor-pointer"
+        >
+          Switch Google Account
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Ambient Header -->
   <header class="border-b border-white/10 bg-abyss/90 backdrop-blur-md sticky top-0 z-30">
@@ -324,7 +399,7 @@
             <h3 class="font-display text-sm font-bold uppercase tracking-wider text-parchment">
               Session Resource Tracker
             </h3>
-            <p class="text-[11px] text-slate-400">Click rune pips to expend or restore</p>
+            <p id="resourceTrackerSubtitle" class="text-[11px] text-slate-400">Click rune pips to expend or restore</p>
           </div>
           <div class="flex items-center gap-2">
             <button
@@ -1251,6 +1326,7 @@
     let activeCategory = 'all';
     let searchQuery = '';
     let searchWholeWord = false;
+    let isReadOnlyMode = false;
     let customWhispers = [];
     const localMutationListeners = new Set();
 
@@ -1487,7 +1563,7 @@
                   ` : ''}
                 </div>
 
-                ${isCustom ? `
+                ${isCustom && !isReadOnlyMode ? `
                   <button
                     type="button"
                     data-delete-id="${escapeHTML(item.id)}"
@@ -1841,8 +1917,13 @@
           const isAvailable = i < current;
           const pip = document.createElement('button');
           pip.type = 'button';
-          pip.title = isAvailable ? 'Click to expend' : 'Click to restore';
-          pip.className = `w-6 h-6 rounded-lg border flex items-center justify-center transition cursor-pointer ${
+          pip.disabled = isReadOnlyMode;
+          pip.title = isReadOnlyMode
+            ? 'Read-only viewer mode'
+            : (isAvailable ? 'Click to expend' : 'Click to restore');
+          pip.className = `w-6 h-6 rounded-lg border flex items-center justify-center transition ${
+            isReadOnlyMode ? 'cursor-default opacity-80' : 'cursor-pointer'
+          } ${
             isAvailable
               ? activeColorClass
               : 'bg-obsidian border-white/15 text-slate-600 hover:border-white/30'
@@ -1852,6 +1933,7 @@
             : '<span class="w-2 h-2 rounded-full border border-slate-600"></span>';
 
           pip.addEventListener('click', () => {
+            if (isReadOnlyMode) return;
             onToggle(i);
           });
           container.appendChild(pip);
@@ -1859,6 +1941,20 @@
       }
 
       function renderBattleTracker() {
+        const subtitle = document.getElementById('resourceTrackerSubtitle');
+        if (subtitle) {
+          subtitle.textContent = isReadOnlyMode
+            ? 'Read-only view (live owner state)'
+            : 'Click rune pips to expend or restore';
+        }
+
+        [shortRestBtn, longRestBtn, toggleAgathysBtn].forEach(btn => {
+          btn.disabled = isReadOnlyMode;
+          btn.classList.toggle('opacity-45', isReadOnlyMode);
+          btn.classList.toggle('cursor-not-allowed', isReadOnlyMode);
+          btn.classList.toggle('cursor-pointer', !isReadOnlyMode);
+        });
+
         // Pact Slots
         document.getElementById('pactSlotsLabel').textContent = `${battleState.pactSlots} / 2 Available (SR)`;
         renderPipGroup(
@@ -1948,10 +2044,12 @@
         document.querySelectorAll('.setup-checkbox').forEach(cb => {
           const key = cb.getAttribute('data-check-key');
           cb.checked = Boolean(battleState.checks[key]);
+          cb.disabled = isReadOnlyMode;
         });
       }
 
       toggleAgathysBtn.addEventListener('click', () => {
+        if (isReadOnlyMode) return;
         if (battleState.tempHp > 0) {
           battleState.tempHp = 0;
           battleState.checks.agathysBuff = false;
@@ -1967,6 +2065,7 @@
 
       document.querySelectorAll('.setup-checkbox').forEach(cb => {
         cb.addEventListener('change', () => {
+          if (isReadOnlyMode) return;
           const key = cb.getAttribute('data-check-key');
           battleState.checks[key] = cb.checked;
           saveBattleState();
@@ -1974,6 +2073,7 @@
       });
 
       shortRestBtn.addEventListener('click', () => {
+        if (isReadOnlyMode) return;
         battleState.pactSlots = 2;
         battleState.curse = 1;
         saveBattleState();
@@ -1982,6 +2082,7 @@
       });
 
       longRestBtn.addEventListener('click', () => {
+        if (isReadOnlyMode) return;
         battleState.pactSlots = 2;
         battleState.curse = 1;
         battleState.cunning = 1;
@@ -2043,6 +2144,11 @@
 
       // Keyboard shortcuts: 'Escape' closes active modal or drawer; 'B' toggles Battle Plan
       document.addEventListener('keydown', (e) => {
+        const authGate = document.getElementById('authGateOverlay');
+        if (authGate && !authGate.classList.contains('hidden')) {
+          return;
+        }
+
         const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
         const isTyping = ['input', 'textarea', 'select'].includes(tag);
 
@@ -2075,16 +2181,25 @@
 
       return {
         getBattleState: () => ({ ...battleState, checks: { ...battleState.checks } }),
-        applyCloudBattleState: (cloudBattleState) => {
+        applyCloudBattleState: (cloudBattleState, persistLocal = true) => {
           battleState = normalizeBattleState(cloudBattleState);
-          saveBattleState(true);
+          if (persistLocal) {
+            saveBattleState(true);
+          }
           renderBattleTracker();
-        }
+        },
+        refreshReadOnlyUI: renderBattleTracker
       };
     }
 
     // Initialize App
     document.addEventListener('DOMContentLoaded', () => {
+      // Allow direct local file:// usage without waiting on ES module network imports
+      if (location.protocol === 'file:') {
+        const authGate = document.getElementById('authGateOverlay');
+        if (authGate) authGate.classList.add('hidden');
+      }
+
       customWhispers = loadCustomWhispers();
       renderTabs();
       renderCards();
@@ -2092,24 +2207,38 @@
       initSearch();
       const battleControls = initBattlePlanDrawer(modalControls);
 
-      // Expose state bridge for Firebase Cloud Sync module
+      // Expose state bridge for Firebase Cloud Sync & Access Gate module
       window.GrimoireStore = {
         linkedUidKey: CLOUD_LINKED_UID_KEY,
         getState: () => ({
           customWhispers: customWhispers.map(w => ({ ...w })),
           battleState: battleControls.getBattleState()
         }),
-        applyCloudState: (cloudData) => {
+        applyCloudState: (cloudData, persistLocal = true) => {
           if (!cloudData || typeof cloudData !== 'object') return;
           if (Array.isArray(cloudData.customWhispers)) {
             customWhispers = cloudData.customWhispers;
-            saveCustomWhispers(true);
+            if (persistLocal) {
+              saveCustomWhispers(true);
+            }
             renderTabs();
             renderCards();
           }
           if (cloudData.battleState && typeof cloudData.battleState === 'object') {
-            battleControls.applyCloudBattleState(cloudData.battleState);
+            battleControls.applyCloudBattleState(cloudData.battleState, persistLocal);
           }
+        },
+        setReadOnlyMode: (readOnly) => {
+          isReadOnlyMode = Boolean(readOnly);
+          const openModalBtn = document.getElementById('openModalBtn');
+          if (openModalBtn) {
+            openModalBtn.classList.toggle('hidden', isReadOnlyMode);
+          }
+          if (isReadOnlyMode && modalControls && modalControls.isModalOpen()) {
+            modalControls.closeModal();
+          }
+          renderCards();
+          battleControls.refreshReadOnlyUI();
         },
         onLocalMutation: (cb) => {
           localMutationListeners.add(cb);
@@ -2122,9 +2251,11 @@
     });
   </script>
 
-  <!-- Firebase Google Sign-In & Cloud Firestore Real-Time Sync (Optional — Graceful Local Fallback) -->
+  <!-- Firebase Google Sign-In Gate, Email Allowlist & Shared Cloud Firestore Sync -->
   <script type="module">
     const FIREBASE_SDK_VERSION = '13.4.0';
+    const GRIMOIRE_COLLECTION = 'grimoire';
+    const GRIMOIRE_DOC_ID = 'william';
 
     function waitForGrimoireStore() {
       if (window.GrimoireStore) return Promise.resolve(window.GrimoireStore);
@@ -2164,6 +2295,8 @@
 
     async function initCloudSync() {
       const store = await waitForGrimoireStore();
+
+      // Header controls
       const localBadge = document.getElementById('cloudLocalBadge');
       const signInBtn = document.getElementById('cloudSignInBtn');
       const userPanel = document.getElementById('cloudUserPanel');
@@ -2171,9 +2304,34 @@
       const statusText = document.getElementById('cloudStatusText');
       const signOutBtn = document.getElementById('cloudSignOutBtn');
 
+      // Access gate overlay controls
+      const authGateOverlay = document.getElementById('authGateOverlay');
+      const gateLoadingState = document.getElementById('gateLoadingState');
+      const gateSignInState = document.getElementById('gateSignInState');
+      const gateDeniedState = document.getElementById('gateDeniedState');
+      const gateSignInBtn = document.getElementById('gateSignInBtn');
+      const gateSignOutBtn = document.getElementById('gateSignOutBtn');
+      const gateDeniedEmail = document.getElementById('gateDeniedEmail');
+      const gateErrorText = document.getElementById('gateErrorText');
+
+      function showGateState(state, detail = '') {
+        authGateOverlay.classList.remove('hidden');
+        gateLoadingState.classList.toggle('hidden', state !== 'loading');
+        gateSignInState.classList.toggle('hidden', state !== 'signin');
+        gateDeniedState.classList.toggle('hidden', state !== 'denied');
+        if (state === 'denied') {
+          gateDeniedEmail.textContent = detail || 'unknown account';
+        }
+      }
+
+      function unlockApp() {
+        authGateOverlay.classList.add('hidden');
+      }
+
       function setSyncStatus(state, label, title) {
         const dotClasses = {
           synced: 'w-2 h-2 rounded-full bg-emerald-400 shrink-0',
+          viewer: 'w-2 h-2 rounded-full bg-sky-400 shrink-0',
           syncing: 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0',
           offline: 'w-2 h-2 rounded-full bg-slate-400 shrink-0',
           error: 'w-2 h-2 rounded-full bg-rose-400 shrink-0'
@@ -2186,12 +2344,14 @@
       }
 
       localBadge.addEventListener('click', () => {
-        store.showToast('Local storage mode — deploy to Firebase Hosting to enable Google Sync');
+        store.showToast('Local storage mode — deploy to Firebase Hosting to enable Google access & sync');
       });
 
       const firebaseConfig = await resolveFirebaseConfig();
       if (!firebaseConfig) {
-        return; // Stay cleanly in Local Only mode
+        // Local preview without Firebase configured: unlock directly in Local Only mode
+        unlockApp();
+        return;
       }
 
       try {
@@ -2204,6 +2364,7 @@
         const app = appMod.initializeApp(firebaseConfig);
         const auth = authMod.getAuth(app);
         const provider = new authMod.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
 
         let db;
         try {
@@ -2219,20 +2380,22 @@
         // Complete any mobile redirect sign-in gracefully
         authMod.getRedirectResult(auth).catch((err) => {
           console.error('Redirect sign-in error:', err);
-          store.showToast('Google Sign-In failed: ' + (err.code || err.message));
+          gateErrorText.textContent = 'Google Sign-In failed: ' + (err.code || err.message);
+          gateErrorText.classList.remove('hidden');
         });
 
         let currentUser = null;
+        let currentRole = null; // 'owner' | 'viewer' | null
         let unsubscribeDoc = null;
-        let hasBootstrappedUser = false;
+        let hasBootstrappedDoc = false;
 
-        async function pushStateToCloud(uid) {
-          if (!uid) return;
-          const userDocRef = fsMod.doc(db, 'users', uid);
+        async function pushStateToCloud() {
+          if (!currentUser || currentRole !== 'owner') return;
+          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, GRIMOIRE_DOC_ID);
           const { customWhispers: whispers, battleState } = store.getState();
           setSyncStatus('syncing', 'Syncing...');
           try {
-            await fsMod.setDoc(userDocRef, {
+            await fsMod.setDoc(grimoireDocRef, {
               customWhispers: whispers,
               battleState,
               updatedAt: fsMod.serverTimestamp()
@@ -2245,12 +2408,14 @@
         }
 
         store.onLocalMutation(() => {
-          if (currentUser && hasBootstrappedUser) {
-            pushStateToCloud(currentUser.uid);
+          if (currentUser && currentRole === 'owner' && hasBootstrappedDoc) {
+            pushStateToCloud();
           }
         });
 
-        signInBtn.addEventListener('click', async () => {
+        async function triggerGoogleSignIn() {
+          gateErrorText.classList.add('hidden');
+          gateSignInBtn.disabled = true;
           signInBtn.disabled = true;
           try {
             await authMod.signInWithPopup(auth, provider);
@@ -2263,65 +2428,119 @@
               return;
             }
             console.error('Google Sign-In error:', err);
-            if (err && err.code === 'auth/unauthorized-domain') {
-              store.showToast('Add this domain in Firebase Console -> Auth -> Authorized domains');
-            } else {
-              store.showToast('Sign-In failed: ' + (err.code || err.message));
-            }
+            const msg = err && err.code === 'auth/unauthorized-domain'
+              ? 'Add this domain in Firebase Console -> Auth -> Authorized domains.'
+              : ('Sign-In failed: ' + (err.code || err.message));
+            gateErrorText.textContent = msg;
+            gateErrorText.classList.remove('hidden');
+            store.showToast(msg);
           } finally {
+            gateSignInBtn.disabled = false;
             signInBtn.disabled = false;
           }
-        });
+        }
 
-        signOutBtn.addEventListener('click', async () => {
+        async function triggerSignOut() {
           try {
             await authMod.signOut(auth);
-            store.showToast('Signed out — local copy retained');
+            store.showToast('Signed out');
           } catch (err) {
             console.error('Sign-Out error:', err);
           }
-        });
+        }
 
-        // Reveal Sign-In button now that Firebase initialized cleanly
+        signInBtn.addEventListener('click', triggerGoogleSignIn);
+        gateSignInBtn.addEventListener('click', triggerGoogleSignIn);
+        signOutBtn.addEventListener('click', triggerSignOut);
+        gateSignOutBtn.addEventListener('click', triggerSignOut);
+
+        // Hide Local Only badge now that Firebase Auth Gate is active
         localBadge.classList.add('hidden');
-        signInBtn.classList.remove('hidden');
 
-        authMod.onAuthStateChanged(auth, (user) => {
+        authMod.onAuthStateChanged(auth, async (user) => {
           if (unsubscribeDoc) {
             unsubscribeDoc();
             unsubscribeDoc = null;
           }
 
           currentUser = user;
-          hasBootstrappedUser = false;
+          currentRole = null;
+          hasBootstrappedDoc = false;
 
           if (!user) {
             userPanel.classList.add('hidden');
             signInBtn.classList.remove('hidden');
+            store.setReadOnlyMode(false);
+            showGateState('signin');
             return;
           }
 
+          // Verify allowlist membership in Firestore: allowedUsers/{lowercase-email}
+          showGateState('loading');
+          const email = (user.email || '').trim().toLowerCase();
+          if (!email) {
+            showGateState('denied', 'account without verified email');
+            return;
+          }
+
+          let role = null;
+          try {
+            const allowRef = fsMod.doc(db, 'allowedUsers', email);
+            const allowSnap = await fsMod.getDoc(allowRef);
+            if (!allowSnap.exists()) {
+              showGateState('denied', email);
+              return;
+            }
+            const allowData = allowSnap.data() || {};
+            role = allowData.role === 'owner' ? 'owner' : 'viewer';
+          } catch (err) {
+            console.error('Allowlist check failed:', err);
+            showGateState('denied', email);
+            return;
+          }
+
+          // Authorized! Unlock grimoire in owner or read-only viewer mode
+          currentRole = role;
+          const isOwner = role === 'owner';
+          store.setReadOnlyMode(!isOwner);
+          unlockApp();
+
           signInBtn.classList.add('hidden');
           userPanel.classList.remove('hidden');
-          const displayName = (user.displayName || user.email || 'Synced').split(' ')[0];
-          setSyncStatus('syncing', 'Syncing...', `Signed in as ${user.email || user.displayName || user.uid}`);
+          const displayName = (user.displayName || email).split(' ')[0];
 
-          const userDocRef = fsMod.doc(db, 'users', user.uid);
+          if (isOwner) {
+            setSyncStatus('syncing', 'Syncing...', `Owner: ${email}`);
+          } else {
+            setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
+          }
+
+          const grimoireDocRef = fsMod.doc(db, GRIMOIRE_COLLECTION, GRIMOIRE_DOC_ID);
           unsubscribeDoc = fsMod.onSnapshot(
-            userDocRef,
+            grimoireDocRef,
             { includeMetadataChanges: true },
             async (snap) => {
-              if (!hasBootstrappedUser) {
-                hasBootstrappedUser = true;
+              if (!hasBootstrappedDoc) {
+                hasBootstrappedDoc = true;
+
+                if (!isOwner) {
+                  // Read-only viewer: display live cloud state without writing to Firestore or localStorage
+                  if (snap.exists()) {
+                    store.applyCloudState(snap.data(), false);
+                  }
+                  setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
+                  return;
+                }
+
                 const localState = store.getState();
 
                 if (!snap.exists()) {
-                  // Brand-new cloud account: upload existing local whispers & Battle Plan
+                  // Brand-new shared grimoire doc: seed with owner's existing local whispers & Battle Plan
                   try {
                     localStorage.setItem(store.linkedUidKey, user.uid);
                   } catch (_) {}
-                  await pushStateToCloud(user.uid);
-                  setSyncStatus('synced', displayName, `Synced as ${user.email || displayName}`);
+                  await pushStateToCloud();
+                  setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
                   store.showToast('Grimoire synced to cloud');
                   return;
                 }
@@ -2335,7 +2554,7 @@
                   }
                 })();
 
-                // One-time merge of unlinked local custom whispers so nothing is lost on first sign-in
+                // One-time merge of unlinked local custom whispers for owner on first sign-in
                 const cloudWhispers = Array.isArray(cloudData.customWhispers) ? cloudData.customWhispers : [];
                 if (previouslyLinkedUid !== user.uid && localState.customWhispers.length > 0) {
                   const cloudIds = new Set(cloudWhispers.map(w => w.id));
@@ -2345,11 +2564,11 @@
                     store.applyCloudState({
                       customWhispers: mergedWhispers,
                       battleState: cloudData.battleState || localState.battleState
-                    });
+                    }, true);
                     try {
                       localStorage.setItem(store.linkedUidKey, user.uid);
                     } catch (_) {}
-                    await pushStateToCloud(user.uid);
+                    await pushStateToCloud();
                     store.showToast(`Merged ${localOnly.length} local whisper(s) to cloud`);
                     return;
                   }
@@ -2358,22 +2577,24 @@
                 try {
                   localStorage.setItem(store.linkedUidKey, user.uid);
                 } catch (_) {}
-                store.applyCloudState(cloudData);
-                setSyncStatus('synced', displayName, `Synced as ${user.email || displayName}`);
+                store.applyCloudState(cloudData, true);
+                setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
                 return;
               }
 
-              // Subsequent real-time updates from any device
+              // Subsequent real-time updates
               if (snap.exists()) {
-                store.applyCloudState(snap.data());
+                store.applyCloudState(snap.data(), isOwner);
               }
 
-              if (snap.metadata.hasPendingWrites) {
-                setSyncStatus('syncing', 'Syncing...', `Syncing changes for ${user.email || displayName}`);
+              if (!isOwner) {
+                setSyncStatus('viewer', 'View Only', `Signed in as ${email} (read-only viewer)`);
+              } else if (snap.metadata.hasPendingWrites) {
+                setSyncStatus('syncing', 'Syncing...', `Syncing changes for ${email}`);
               } else if (snap.metadata.fromCache && !navigator.onLine) {
                 setSyncStatus('offline', 'Offline', 'Offline — changes will sync automatically when reconnected');
               } else {
-                setSyncStatus('synced', displayName, `Synced as ${user.email || displayName}`);
+                setSyncStatus('synced', displayName, `Synced as ${email} (owner)`);
               }
             },
             (err) => {
@@ -2385,6 +2606,7 @@
         });
       } catch (err) {
         console.error('Firebase initialization failed; staying in local mode:', err);
+        unlockApp();
       }
     }
 

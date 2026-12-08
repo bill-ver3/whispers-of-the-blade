@@ -2,20 +2,48 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each signed-in user can only read/write their own grimoire state document.
-    match /users/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
+    function hasVerifiedEmail() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
 
-      allow create, update: if request.auth != null
-        && request.auth.uid == userId
-        // Optional: uncomment below and set your email to lock this app strictly to your Google account:
-        // && request.auth.token.email == 'your.email@gmail.com'
+    function normalizedEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isAllowedUser() {
+      return hasVerifiedEmail()
+        && exists(/databases/$(database)/documents/allowedUsers/$(normalizedEmail()));
+    }
+
+    function isOwner() {
+      return isAllowedUser()
+        && get(/databases/$(database)/documents/allowedUsers/$(normalizedEmail())).data.get('role', 'viewer') == 'owner';
+    }
+
+    // Manage access directly in Firebase Console -> Firestore Database -> allowedUsers:
+    //   Document ID: lowercase Google email (e.g., "you@gmail.com", "friend@gmail.com")
+    //   Field: role (string) = "owner" (read + write) or "viewer" (read-only; default if omitted)
+    match /allowedUsers/{email} {
+      // Signed-in users can only check their own allowlist entry (cannot list other emails).
+      allow get: if hasVerifiedEmail() && normalizedEmail() == email;
+      allow list, write: if false;
+    }
+
+    // Shared grimoire state for William the Younger:
+    //   - Owners and viewers can read live custom whispers & Battle Plan state.
+    //   - Only owners can create, update, or delete state.
+    match /grimoire/{docId} {
+      allow read: if isAllowedUser();
+
+      allow create, update: if isOwner()
         && request.resource.data.keys().hasOnly(['customWhispers', 'battleState', 'updatedAt'])
         && request.resource.data.customWhispers is list
         && request.resource.data.customWhispers.size() <= 500
         && request.resource.data.battleState is map;
 
-      allow delete: if request.auth != null && request.auth.uid == userId;
+      allow delete: if isOwner();
     }
 
     // Deny all other collections by default.
