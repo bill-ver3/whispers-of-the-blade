@@ -140,6 +140,7 @@
   <script src="./firebase-config.js"></script>
   <!-- Built-in character definitions (add new character files under public/characters/) -->
   <script src="./characters/william.js"></script>
+  <script src="./characters/henry.js"></script>
 </head>
 <body class="font-sans antialiased selection:bg-crimson selection:text-parchment">
 
@@ -1587,8 +1588,10 @@
             ? 'border-violet-500/25 hover:border-parchment/45'
             : 'border-white/10 hover:border-parchment/40';
 
-        const shortPrimary = primaryVoice.replace(/^The\s+/i, '');
-        const shortSecondary = secondaryVoice || 'Response';
+        const cardPrimary = item.primaryLabel || primaryVoice;
+        const cardSecondary = item.secondaryLabel || secondaryVoice || 'Response';
+        const shortPrimary = cardPrimary.replace(/^The\s+/i, '').split(' (')[0];
+        const shortSecondary = cardSecondary.split(' (')[0];
 
         return `
           <article class="group flex flex-col justify-between rounded-2xl bg-cardbg/95 hover:bg-cardhover border ${borderAccent} p-5 shadow-card hover:shadow-eldritch transition duration-200">
@@ -1645,12 +1648,12 @@
                 <div class="space-y-3.5">
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <span class="text-[11px] font-bold uppercase tracking-widest text-parchment/90">${escapeHTML(primaryVoice)}</span>
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-parchment/90">${escapeHTML(cardPrimary)}</span>
                       <button
                         type="button"
                         data-copy-type="blade"
                         data-id="${escapeHTML(item.id)}"
-                        title="Copy ${escapeHTML(primaryVoice)}'s line"
+                        title="Copy ${escapeHTML(cardPrimary)}'s line"
                         class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-parchment px-1.5 py-0.5 rounded hover:bg-white/5 transition cursor-pointer"
                       >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1669,12 +1672,12 @@
 
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">${escapeHTML(shortSecondary)}</span>
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">${escapeHTML(cardSecondary)}</span>
                       <button
                         type="button"
                         data-copy-type="william"
                         data-id="${escapeHTML(item.id)}"
-                        title="Copy ${escapeHTML(shortSecondary)}'s line"
+                        title="Copy ${escapeHTML(cardSecondary)}'s line"
                         class="single-copy-btn inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/5 transition cursor-pointer"
                       >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1691,7 +1694,7 @@
                 </div>
               ` : `
                 <div>
-                  <span class="block text-[11px] font-bold uppercase tracking-widest text-parchment/80 mb-1.5">${escapeHTML(primaryVoice)}</span>
+                  <span class="block text-[11px] font-bold uppercase tracking-widest text-parchment/80 mb-1.5">${escapeHTML(cardPrimary)}</span>
                   <p class="font-serif italic text-lg sm:text-[19px] leading-relaxed text-parchment">
                     “${escapeHTML(item.blade)}”
                   </p>
@@ -1728,19 +1731,22 @@
           const item = getAllWhispers().find(w => w.id === id);
           if (!item) return;
 
+          const pLabel = item.primaryLabel || primaryVoice;
+          const sLabel = item.secondaryLabel || secondaryVoice || 'Response';
+
           if (type === 'both' && item.william) {
             const prefix = item.tag ? `[${item.tag}]\n` : '';
             copyToClipboard(
-              `${prefix}${primaryVoice}: "${item.blade}"\n${secondaryVoice || 'Response'}: "${item.william}"`,
+              `${prefix}${pLabel}: "${item.blade}"\n${sLabel}: "${item.william}"`,
               'Copied exchange to clipboard'
             );
           } else if (type === 'william' && item.william) {
-            copyToClipboard(`"${item.william}"`, `Copied ${secondaryVoice || 'response'} line`);
+            copyToClipboard(`"${item.william}"`, `Copied ${sLabel} line`);
           } else if (item.category === 'fatalities') {
             const prefix = item.tag ? `${item.tag}: ` : '';
             copyToClipboard(`${prefix}${item.blade}`, 'Copied fatality description');
           } else {
-            copyToClipboard(`"${item.blade}"`, `Copied ${primaryVoice}'s quote`);
+            copyToClipboard(`"${item.blade}"`, `Copied ${pLabel}'s quote`);
           }
         });
       });
@@ -2164,6 +2170,52 @@
               pipsWrap.appendChild(pip);
             }
             card.appendChild(pipsWrap);
+
+            // Optional inline d20 roll boxes (e.g., Henry's Divination Portent Dice)
+            if (res.diceStateKey) {
+              card.classList.add('flex-wrap');
+              const rolls = Array.isArray(battleState[res.diceStateKey])
+                ? [...battleState[res.diceStateKey]]
+                : Array(max).fill('');
+              while (rolls.length < max) rolls.push('');
+
+              const diceRow = document.createElement('div');
+              diceRow.className = 'w-full pt-2 mt-1 border-t border-white/10 flex items-center gap-2';
+
+              const diceLabel = document.createElement('span');
+              diceLabel.className = 'text-[10px] uppercase tracking-wider text-slate-400 shrink-0';
+              diceLabel.textContent = 'Rolls:';
+              diceRow.appendChild(diceLabel);
+
+              for (let dIdx = 0; dIdx < max; dIdx++) {
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.inputMode = 'numeric';
+                inp.maxLength = 2;
+                inp.placeholder = `d20`;
+                inp.value = rolls[dIdx] || '';
+                inp.disabled = isReadOnlyMode;
+                inp.title = `Portent roll #${dIdx + 1}`;
+                inp.className = `w-11 px-1.5 py-0.5 text-center text-xs font-semibold rounded-md bg-cardbg border border-[#c9a255]/35 text-parchment placeholder-slate-500 focus:outline-none focus:border-[#c9a255] ${
+                  isReadOnlyMode ? 'opacity-70 cursor-default' : ''
+                }`;
+                inp.addEventListener('change', () => {
+                  if (isReadOnlyMode) return;
+                  const clean = inp.value.replace(/[^0-9]/g, '').slice(0, 2);
+                  const num = clean ? Math.max(1, Math.min(20, parseInt(clean, 10))) : '';
+                  inp.value = num === '' ? '' : String(num);
+                  const nextRolls = Array.isArray(battleState[res.diceStateKey])
+                    ? [...battleState[res.diceStateKey]]
+                    : Array(max).fill('');
+                  while (nextRolls.length < max) nextRolls.push('');
+                  nextRolls[dIdx] = inp.value;
+                  battleState[res.diceStateKey] = nextRolls;
+                  saveBattleState();
+                });
+                diceRow.appendChild(inp);
+              }
+              card.appendChild(diceRow);
+            }
           }
 
           grid.appendChild(card);
@@ -2267,6 +2319,9 @@
         (bp.resources || []).forEach(res => {
           if (res.type === 'pips') {
             battleState[res.key] = res.max;
+            if (res.diceStateKey) {
+              battleState[res.diceStateKey] = Array(res.max || 2).fill('');
+            }
           } else if (res.type === 'toggle') {
             battleState[res.key] = 0;
             if (res.linkedCheckKey) {
