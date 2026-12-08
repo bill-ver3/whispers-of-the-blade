@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in user can only read/write their own grimoire state document.
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        // Optional: uncomment below and set your email to lock this app strictly to your Google account:
+        // && request.auth.token.email == 'your.email@gmail.com'
+        && request.resource.data.keys().hasOnly(['customWhispers', 'battleState', 'updatedAt'])
+        && request.resource.data.customWhispers is list
+        && request.resource.data.customWhispers.size() <= 500
+        && request.resource.data.battleState is map;
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Deny all other collections by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

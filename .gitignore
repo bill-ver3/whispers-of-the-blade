@@ -1,0 +1,12 @@
+# Firebase CLI cache & debug logs
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Node dependencies (if added later)
+node_modules/
